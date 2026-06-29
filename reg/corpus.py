@@ -1,50 +1,44 @@
-"""Corpus indexing, enrichment, and search stubs."""
+"""Corpus indexing, enrichment, and search — MVP pass-through.
+
+For the prototype, enrich_cell returns the cell unchanged and index_document
+is a no-op. The cross-document vector layer will be implemented when needed
+for multi-document analysis runs.
+"""
 
 from __future__ import annotations
 
+import logging
+
 from reg.schema import Cell, Manifest
+
+logger = logging.getLogger(__name__)
 
 
 def index_document(doc: Manifest, markdown_path: str) -> None:
-    """TODO(Claude): chunk and embed into the cross-document corpus store.
+    """Index a document into the cross-document corpus store.
 
-    Inputs:
-        doc: Manifest row describing the source document and metadata.
-        markdown_path: Path to the full markdown document produced by ingest.
-    Outputs:
-        None.
-    Side effects:
-        Writes embeddings or corpus records to the configured store.
+    MVP: no-op. Will embed and store when the corpus layer is needed.
     """
-
-    raise NotImplementedError("TODO(Claude): index document in corpus store")
+    logger.debug("corpus.index_document: skipped (MVP pass-through) for %s", doc.doc_id)
 
 
 def enrich_cell(cell: Cell) -> Cell:
-    """TODO(Claude): attach cross-document pointers for deferred questions.
+    """Attach cross-document pointers for deferred questions.
 
-    Inputs:
-        cell: Verified Cell.
-    Outputs:
-        Enriched Cell with pointers where secondary instruments are relevant.
-    Side effects:
-        Searches the corpus store when implemented.
+    MVP: returns the cell unchanged with phase updated to 'enriched'.
     """
-
-    raise NotImplementedError("TODO(Claude): enrich cell from corpus references")
+    logger.debug("corpus.enrich_cell: pass-through (MVP) for %s", cell.cell_id)
+    return cell.model_copy(
+        update={
+            "provenance": cell.provenance.model_copy(update={"phase": "enriched"}),
+        }
+    )
 
 
 def search(query: str, k: int = 8) -> list:
-    """TODO(Claude): analyst free-text search over the corpus store.
+    """Analyst free-text search over the corpus store.
 
-    Inputs:
-        query: Analyst search string.
-        k: Maximum number of search results to return.
-    Outputs:
-        A list of corpus search result records.
-    Side effects:
-        Reads from the configured corpus store.
+    MVP: returns empty results.
     """
-
-    raise NotImplementedError("TODO(Claude): search corpus store")
-
+    logger.debug("corpus.search: not implemented (MVP), returning empty for query=%s", query)
+    return []

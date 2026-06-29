@@ -9,7 +9,33 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field as PydanticField, model_validator
 
 
-FIELD_NAMES: list[str] = []  # TODO(Claude): fill with the question battery field names.
+FIELD_NAMES: list[str] = [
+    "effect_on_energy_decisions",
+    "applies_to_whom",
+    "mandatory_requirements",
+    "exceptions",
+    "deadline_timeline",
+    "taxes_and_costs",
+    "non_compliance_cost",
+    "state_support",
+    "capex_opex",
+    "other_material_discovery",
+    "key_articles",
+]
+
+FIELD_DISPLAY_NAMES: dict[str, str] = {
+    "effect_on_energy_decisions": "Effect on energy decisions (direct / indirect)",
+    "applies_to_whom": "Applies to whom",
+    "mandatory_requirements": "Mandatory requirements",
+    "exceptions": "Exceptions",
+    "deadline_timeline": "Deadline / timeline",
+    "taxes_and_costs": "Taxes & costs",
+    "non_compliance_cost": "Non-compliance cost",
+    "state_support": "State support",
+    "capex_opex": "CapEx / OpEx",
+    "other_material_discovery": "Other material (discovery)",
+    "key_articles": "Key articles",
+}
 
 
 Jurisdiction = Literal["EU", "EE", "LV", "LT"]

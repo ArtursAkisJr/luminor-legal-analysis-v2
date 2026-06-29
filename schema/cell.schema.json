@@ -1,2 +1,96 @@
-TODO(Claude)
-
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cell",
+  "description": "Per-document regulation impact analysis record covering three sectors.",
+  "type": "object",
+  "required": ["cell_id", "regulation", "sectors", "provenance"],
+  "properties": {
+    "cell_id": { "type": "string" },
+    "regulation": {
+      "type": "object",
+      "required": ["id", "title", "jurisdiction", "instrument_type", "status", "source_doc_ids"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "jurisdiction": { "type": "string", "enum": ["EU", "EE", "LV", "LT"] },
+        "instrument_type": { "type": "string" },
+        "status": { "type": "string" },
+        "consolidated_version": { "type": ["string", "null"] },
+        "source_doc_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "sectors": {
+      "type": "object",
+      "required": ["manufacturing", "retail_wholesale", "agriculture"],
+      "properties": {
+        "manufacturing": { "$ref": "#/$defs/SectorBlock" },
+        "retail_wholesale": { "$ref": "#/$defs/SectorBlock" },
+        "agriculture": { "$ref": "#/$defs/SectorBlock" }
+      }
+    },
+    "cross_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["instrument", "note"],
+        "properties": {
+          "instrument": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["analyze_model", "verify_model", "generated_at", "phase"],
+      "properties": {
+        "analyze_model": { "type": "string" },
+        "verify_model": { "type": "string" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "phase": { "type": "string", "enum": ["draft", "verified", "enriched"] }
+      }
+    }
+  },
+  "$defs": {
+    "SectorBlock": {
+      "type": "object",
+      "required": ["fields", "key_articles"],
+      "properties": {
+        "fields": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/Field" }
+        },
+        "key_articles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Field": {
+      "type": "object",
+      "required": ["value", "status", "authored_by"],
+      "properties": {
+        "value": {},
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Source" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["supported", "unsupported", "needs_human", "not_addressed"]
+        },
+        "authored_by": {
+          "type": "string",
+          "enum": ["model", "analyst"]
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "required": ["doc_id", "article", "snippet"],
+      "properties": {
+        "doc_id": { "type": "string" },
+        "article": { "type": "string" },
+        "char_start": { "type": ["integer", "null"] },
+        "char_end": { "type": ["integer", "null"] },
+        "snippet": { "type": "string" }
+      }
+    }
+  }
+}

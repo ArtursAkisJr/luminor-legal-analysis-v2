@@ -1,2 +1,3 @@
 doc_id,path,jurisdiction,source_type,language,title
-example-eu,data/raw/example.pdf,EU,pdf,en,Example regulation
+lt-altfuel,data/raw/AR_2026-05-22.docx,LT,docx,lt,Law on Alternative Fuels (Alternatyviuju degalu istatymas) No. XIV-196
+lt-energy,data/raw/AR_2026-06-01.docx,LT,docx,lt,Energy Law (Energetikos istatymas) No. IX-884

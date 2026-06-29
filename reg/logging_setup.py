@@ -15,6 +15,15 @@ class DocumentAdapter(logging.LoggerAdapter):
         return msg, kwargs
 
 
+class _SafeFormatter(logging.Formatter):
+    """Formatter that handles missing doc_id gracefully."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        if not hasattr(record, "doc_id"):
+            record.doc_id = "-"
+        return super().format(record)
+
+
 def configure_logging(level: int = logging.INFO) -> None:
     """Configure a compact structured log format."""
 
@@ -24,7 +33,7 @@ def configure_logging(level: int = logging.INFO) -> None:
 
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(
-        logging.Formatter(
+        _SafeFormatter(
             fmt="%(asctime)s %(levelname)s doc_id=%(doc_id)s %(name)s: %(message)s",
             datefmt="%Y-%m-%dT%H:%M:%S",
         )

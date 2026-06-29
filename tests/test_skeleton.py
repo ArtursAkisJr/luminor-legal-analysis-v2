@@ -5,14 +5,11 @@ import unittest
 
 from pydantic import ValidationError
 
-from reg.analyze import analyze_document
 from reg.config import PROJECT_ROOT, load_settings
-from reg.corpus import enrich_cell, index_document, search
-from reg.ingest import ingest_document
-from reg.render import assemble_matrix, render_cell
 from reg.schema import (
     Cell,
     Field,
+    FIELD_NAMES,
     Manifest,
     Provenance,
     Regulation,
@@ -20,7 +17,6 @@ from reg.schema import (
     Sectors,
     Source,
 )
-from reg.verify import verify_cell
 
 
 def sample_manifest() -> Manifest:
@@ -77,25 +73,10 @@ class SkeletonTests(unittest.TestCase):
         self.assertEqual(settings.embedding_dimensions, 1536)
         self.assertTrue(settings.prompt_cache)
 
-    def test_stubs_raise_not_implemented(self) -> None:
-        doc = sample_manifest()
-        cell = sample_cell()
-
-        stub_calls = [
-            lambda: ingest_document(doc),
-            lambda: analyze_document("data/markdown/example.md", doc),
-            lambda: verify_cell(cell, "index/example-eu.json"),
-            lambda: index_document(doc, "data/markdown/example.md"),
-            lambda: enrich_cell(cell),
-            lambda: search("query"),
-            lambda: render_cell(cell),
-            lambda: assemble_matrix([]),
-        ]
-
-        for call in stub_calls:
-            with self.subTest(call=call):
-                with self.assertRaisesRegex(NotImplementedError, "TODO\\(Claude\\)"):
-                    call()
+    def test_field_names_populated(self) -> None:
+        self.assertGreater(len(FIELD_NAMES), 0)
+        self.assertIn("effect_on_energy_decisions", FIELD_NAMES)
+        self.assertIn("key_articles", FIELD_NAMES)
 
     def test_field_with_value_requires_source_unless_not_addressed(self) -> None:
         with self.assertRaises(ValidationError):
@@ -131,7 +112,45 @@ class SkeletonTests(unittest.TestCase):
         )
         self.assertEqual(field.status, "not_addressed")
 
+    def test_ingest_produces_markdown_and_index(self) -> None:
+        """Test that ingest works on the sample docx."""
+        from pathlib import Path
+        sample_docx = PROJECT_ROOT / "data" / "raw" / "AR_2026-05-22.docx"
+        if not sample_docx.exists():
+            self.skipTest("Sample docx not available")
+
+        from reg.ingest import ingest_document
+        doc = Manifest(
+            doc_id="test-lt-altfuel",
+            path=str(sample_docx),
+            jurisdiction="LT",
+            source_type="docx",
+            language="lt",
+            title="Test Law",
+        )
+        result = ingest_document(doc)
+        self.assertTrue(Path(result.markdown_path).exists())
+        self.assertTrue(Path(result.index_path).exists())
+        self.assertGreater(result.metadata["article_count"], 30)
+
+        # Clean up test files
+        Path(result.markdown_path).unlink(missing_ok=True)
+        Path(result.index_path).unlink(missing_ok=True)
+
+    def test_corpus_passthrough(self) -> None:
+        """Test that corpus functions work as pass-through in MVP."""
+        from reg.corpus import enrich_cell, index_document, search
+
+        doc = sample_manifest()
+        cell = sample_cell()
+
+        # Should not raise
+        index_document(doc, "data/markdown/example.md")
+        enriched = enrich_cell(cell)
+        self.assertEqual(enriched.provenance.phase, "enriched")
+        results = search("test query")
+        self.assertEqual(results, [])
+
 
 if __name__ == "__main__":
     unittest.main()
-
