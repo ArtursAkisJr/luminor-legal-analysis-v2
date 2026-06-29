@@ -1,0 +1,2 @@
+doc_id,path,jurisdiction,source_type,language,title
+example-eu,data/raw/example.pdf,EU,pdf,en,Example regulation

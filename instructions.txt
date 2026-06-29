@@ -1,0 +1,223 @@
+# Build instructions for Codex: reg-impact-v2
+
+You are scaffolding a new repository. Build the structure, packaging, configuration, the orchestration harness, and stub files with correct signatures. **Do not implement domain logic.** The parsing, prompts, model calls, verification logic, embedding/retrieval, rendering, the methodology skill files, and the cell schema are written separately by Claude. Your job is to produce a clean, runnable skeleton that those pieces drop into without rework.
+
+Read the Ownership legend and the Golden rules first. Then build the repo file by file per section 5, honour the interface contracts in section 6 so the stubs have correct signatures, and check yourself against the Definition of done in section 9.
+
+---
+
+## 1. What this system does
+
+It analyses about 40 legal documents (EU, EE, LV, LT) and produces, per regulation, a structured answer for three sectors (manufacturing, retail and wholesale, agriculture), with every claim traceable to an article in the source text. The per-document output feeds an Excel matrix and a lawyer-facing verification view, which later become a Word report.
+
+## 2. Architecture in one paragraph
+
+Each document is read in full by one model session (long context), not chunked. The pipeline per document is four gated stages: analyze, verify, enrich, render, preceded by a deterministic ingest. Verification is an exact article lookup against an index built at parse time, not similarity search. A vector store exists only at the corpus level, for cross-document lookups and analyst search. Documents are processed in parallel, one fresh session per document, coordinated by a thin controller.
+
+## 3. Execution model (build the harness around this)
+
+- One document equals one fresh run with its own context. Never share context across documents.
+- Parallelism is across documents, not within a document. The controller fans out over the manifest with bounded concurrency.
+- Each per-document run is independently retryable. A transient failure re-runs that one document, not the batch.
+- Default concurrency is 1 (set by env). It must be trivial to raise later.
+- Models are read from config, never hardcoded. Analyze and verify use the strong model; bulk relevance uses a cheaper model; the corpus layer uses an embedding model.
+
+## 4. Ownership legend and Golden rules
+
+| Tag | Meaning |
+|-----|---------|
+| [CODEX] | You build this now, fully. |
+| [STUB] | You create the file with correct signature, type hints, docstring stating the I/O contract, then `raise NotImplementedError("TODO(Claude): ...")`. Claude writes the body. |
+| [CLAUDE] | Do not create content. Create the empty file or directory with a `.gitkeep` or a one-line `TODO(Claude)` placeholder only. |
+
+**Golden rules (do not violate, do not "optimize" away):**
+
+1. Do not implement domain logic. Parsing, prompts, model calls, verification rules, embedding, retrieval, and rendering are all [STUB].
+2. Do not write any SKILL.md body or the cell JSON schema content. Those are [CLAUDE].
+3. Do not invent model IDs. Read them from env, put placeholder values in `.env.example`, and add a comment telling the user to confirm the IDs exist in their account.
+4. The analyze stage reads the full document markdown. Do not add chunking, a vector store, or RAG to the document-reading path.
+5. Embeddings and retrieval appear only in the corpus layer (enrich and search). Nowhere else.
+6. Do not build an agent framework. Fan-out over documents with bounded concurrency and retry is the whole controller.
+7. Keep secrets out of the repo. `.env` is gitignored; only `.env.example` is committed.
+8. Markdown conversion is for structure and stable article anchors, not for token reduction. Do not justify it as a token optimization anywhere in code or docs.
+9. Every [STUB] raises `NotImplementedError` with a `TODO(Claude)` message and a docstring stating inputs, outputs, and side effects.
+
+## 5. Repository layout and per-file ownership
+
+```
+reg-impact-v2/
+  pyproject.toml                      [CODEX]  deps, python version, tooling
+  README.md                          [CODEX]  setup + run instructions
+  .gitignore                         [CODEX]  include .env, data/*, index/*, store/*, __pycache__
+  .env.example                       [CODEX]  every env var from section 6.5, placeholder values
+  Makefile                           [CODEX]  targets: install, lint, test, run-one, run-all, dry-run
+  manifest.csv                       [CODEX]  header row + one commented example row
+
+  reg/                               implementation package
+    __init__.py                      [CODEX]
+    config.py                        [CODEX]  load env, expose paths, model names, concurrency, retries
+    logging_setup.py                 [CODEX]  structured logging, one logger per document run
+    schema.py                        [CODEX]  pydantic models matching the contracts in section 6
+    ingest.py                        [STUB]   parse to markdown + build article index
+    analyze.py                       [STUB]   full-doc read -> cell draft
+    verify.py                        [STUB]   article lookup + judge -> verified cell
+    corpus.py                        [STUB]   embed, retrieve, cross-doc search
+    render.py                        [STUB]   cell -> matrix row + lawyer view
+
+  orchestrator/
+    run_doc.py                       [CODEX]  process(doc): call the five stages in order, handle errors, write outputs. The stage FUNCTIONS are stubs in reg/, but the wiring/order/IO here is yours.
+    run_corpus.py                    [CODEX]  read manifest, bounded-concurrency fan-out, per-doc retry, assemble matrix
+
+  prompts/                           [CLAUDE] analyze.md, verify.md  (create empty dir + .gitkeep)
+  schema/
+    cell.schema.json                 [CLAUDE] (create empty file + TODO(Claude) line)
+
+  skills/
+    reg-pipeline/SKILL.md            [CLAUDE]
+    reg-ingest/SKILL.md              [CLAUDE]
+    reg-analyze/SKILL.md             [CLAUDE]
+    reg-analyze/references/          [CLAUDE] questions.md, sectors.md
+    reg-verify/SKILL.md              [CLAUDE]
+    reg-corpus/SKILL.md              [CLAUDE]
+    reg-render/SKILL.md              [CLAUDE]
+    (create the directories; leave each SKILL.md as a one-line TODO(Claude) placeholder)
+
+  data/
+    raw/                             [CODEX] .gitkeep
+    markdown/                        [CODEX] .gitkeep
+    cells/                           [CODEX] .gitkeep
+    matrix/                          [CODEX] .gitkeep
+    reports/                         [CODEX] .gitkeep
+  index/                             [CODEX] .gitkeep   per-doc article indexes (generated)
+  store/                             [CODEX] .gitkeep   cross-doc embeddings (generated)
+
+  tests/
+    conftest.py                      [CODEX]
+    fixtures/                        [CODEX] .gitkeep
+    test_skeleton.py                 [CODEX]  imports resolve; every stub raises NotImplementedError; config loads
+```
+
+## 6. Interface contracts
+
+Build `reg/schema.py` and all stub signatures to match these exactly, so Claude's implementations slot in without changing callers.
+
+### 6.1 Manifest (input)
+CSV at `manifest.csv`, one row per document:
+`doc_id, path, jurisdiction, source_type, language, title`
+- `source_type` is `docx` or `pdf`.
+- `jurisdiction` is `EU | EE | LV | LT`.
+
+### 6.2 Article index (produced by ingest, consumed by verify)
+JSON at `index/{doc_id}.json`: a list of entries, each:
+`{ "article": "Art 22(2)", "text": "...", "char_start": int, "char_end": int, "heading_path": [..], "page": int|null, "para_index": int|null }`
+This is the verification backbone. Verify looks up a cited article here and reads the exact span. Do not make it a vector index.
+
+### 6.3 Cell record (produced by analyze, mutated by verify and enrich, consumed by render)
+JSON at `cells/{doc_id}.json`. Model it in `schema.py` (pydantic). Shape:
+```
+Cell:
+  cell_id: str
+  regulation: { id, title, jurisdiction, instrument_type, status, consolidated_version, source_doc_ids[] }
+  sectors: { manufacturing: SectorBlock, retail_wholesale: SectorBlock, agriculture: SectorBlock }
+  cross_references: [ { instrument, note } ]
+  provenance: { analyze_model, verify_model, generated_at, phase }   # phase: draft|verified|enriched
+
+SectorBlock:
+  fields: { <field_name>: Field }   # field_name from the question battery (Claude supplies the list)
+  key_articles: [str]
+
+Field:
+  value: str | list
+  sources: [ Source ]
+  status: "supported" | "unsupported" | "needs_human" | "not_addressed"
+  authored_by: "model" | "analyst"
+
+Source:
+  doc_id: str
+  article: str
+  char_start: int | null
+  char_end: int | null
+  snippet: str            # short locator text only
+```
+Rules to encode as validation in `schema.py`:
+- A Field with a non-empty value and `status` other than `not_addressed` must have at least one Source.
+- `not_addressed` is a valid, first-class status (do not treat as an error).
+- Do not invent the field-name list; leave it configurable (read from a constant Claude will fill, e.g. `FIELD_NAMES: list[str] = []  # TODO(Claude)`).
+
+### 6.4 Stage function signatures (in `reg/`, all [STUB] except where noted)
+```python
+# reg/ingest.py
+def ingest_document(doc: Manifest) -> IngestResult:  # writes markdown + index, returns paths
+    """TODO(Claude): parse to markdown, build article index. Pure/deterministic, no model."""
+
+# reg/analyze.py
+def analyze_document(markdown_path: str, doc: Manifest) -> Cell:
+    """TODO(Claude): one full-context read of the whole doc -> Cell draft, all sectors, every claim cited."""
+
+# reg/verify.py
+def verify_cell(cell: Cell, index_path: str) -> Cell:
+    """TODO(Claude): for each Source, look up the article in the index and confirm support; set Field.status."""
+
+# reg/corpus.py
+def index_document(doc: Manifest, markdown_path: str) -> None:
+    """TODO(Claude): chunk + embed into the cross-doc store. Corpus layer only."""
+def enrich_cell(cell: Cell) -> Cell:
+    """TODO(Claude): for deferred questions, search the corpus for the secondary instrument; attach pointers, do not auto-answer."""
+def search(query: str, k: int = 8) -> list:
+    """TODO(Claude): analyst free-text search over the corpus store."""
+
+# reg/render.py
+def render_cell(cell: Cell) -> RenderResult:
+    """TODO(Claude): write the matrix row and the lawyer verification view from one Cell."""
+```
+`IngestResult` and `RenderResult` are small pydantic models you define in `schema.py` (paths and metadata).
+
+### 6.5 Environment variables (.env.example)
+| Var | Purpose | Default / note |
+|-----|---------|----------------|
+| ANTHROPIC_API_KEY | model access | (blank) |
+| ANALYZE_MODEL | strong model for analyze | placeholder; comment: confirm ID exists |
+| VERIFY_MODEL | strong model for verify | placeholder |
+| RELEVANCE_MODEL | cheaper model for bulk classification | placeholder |
+| EMBEDDING_PROVIDER | corpus embeddings provider | placeholder |
+| EMBEDDING_MODEL | embedding model id | placeholder |
+| EMBEDDING_API_KEY | embeddings access | (blank) |
+| EMBEDDING_DIMENSIONS | vector size | 1536; comment: pgvector HNSW caps at 2000 dims |
+| CONCURRENCY | parallel documents | 1 |
+| MAX_RETRIES | per-document retry attempts | 3 |
+| PROMPT_CACHE | cache shared instructions across runs | true |
+| DATA_DIR / INDEX_DIR / STORE_DIR | paths | data / index / store |
+| SUPABASE_URL / SUPABASE_KEY | optional corpus store | (blank); corpus can be local for MVP |
+
+## 7. What the orchestrator must do (yours to build)
+
+`orchestrator/run_doc.py`
+- `process(doc: Manifest) -> Cell`: call `ingest_document`, `analyze_document`, `verify_cell`, `enrich_cell`, `render_cell` in order. Log entry and exit of each stage with `doc_id`. Write the Cell JSON to `cells/{doc_id}.json` after verify and after enrich. On a stage raising, log and re-raise so the controller can retry.
+- A `__main__` that runs `process` for a single `--doc-id`, for testing one document end to end.
+
+`orchestrator/run_corpus.py`
+- Read `manifest.csv`.
+- Fan out `process` over documents with bounded concurrency = `CONCURRENCY` (asyncio semaphore or a process pool; pick one and keep it simple).
+- Per-document retry up to `MAX_RETRIES` with backoff. A failed document is recorded and skipped, not fatal to the batch.
+- After all documents, assemble the matrix from `cells/*.json` into `data/matrix/` (call `render`'s matrix assembly; if that is a stub, write the assembled-matrix call as a stub invocation, not the rendering logic).
+- A `--dry-run` flag that validates the manifest, resolves all paths, and prints the planned per-document stage order without calling any model. This must work against the stubs.
+
+## 8. What Claude will deliver later (leave room, do not duplicate)
+
+- All `skills/**/SKILL.md` bodies and `reg-analyze/references/*`.
+- `prompts/analyze.md` and `prompts/verify.md`.
+- `schema/cell.schema.json`.
+- The bodies of every [STUB] in `reg/`.
+- The `FIELD_NAMES` list (the question battery) and sector definitions.
+
+## 9. Definition of done (Codex)
+
+1. `make install` sets up the environment from `pyproject.toml`.
+2. `make dry-run` runs `run_corpus.py --dry-run` against a manifest with one example row and prints the planned stages without error and without calling any model.
+3. `python -m orchestrator.run_doc --doc-id <id>` reaches the first stub and fails with a clear `NotImplementedError("TODO(Claude): ...")`, proving the wiring is correct.
+4. `make test` passes: imports resolve, `reg/config.py` loads from `.env.example` values, every [STUB] raises `NotImplementedError`, and `schema.py` validation enforces the Field-needs-Source rule and accepts `not_addressed`.
+5. `make lint` is clean.
+6. No secrets committed; `.env` is gitignored; only `.env.example` is present.
+7. Every [STUB] has a docstring stating its I/O contract.
+
+Build only what is tagged [CODEX] and [STUB]. Leave everything tagged [CLAUDE] as an empty placeholder. When in doubt about whether something is domain logic, treat it as [STUB] and let Claude fill it.
