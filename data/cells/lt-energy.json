@@ -1,0 +1,1079 @@
+{
+  "cell_id": "lt-energy",
+  "regulation": {
+    "id": "lt-energy-law",
+    "title": "Lietuvos Respublikos energetikos įstatymas (Energy Law) No. IX-884",
+    "jurisdiction": "LT",
+    "instrument_type": "law",
+    "status": "in_force",
+    "consolidated_version": "2026-06-01",
+    "source_doc_ids": [
+      "lt-energy"
+    ]
+  },
+  "sectors": {
+    "manufacturing": {
+      "fields": {
+        "effect_on_energy_decisions": {
+          "value": "DIRECT for manufacturing enterprises acting as equipment operators and energy consumers. Art 27(4) imposes a direct duty on 'įmonės' (enterprises) operating boilers and other energy-resource-consuming installations with a rated (nominal) thermal power greater than 0.4 MW to check the energy-resource consumption efficiency of those installations. Art 27(6) requires periodic efficiency compliance checks of building heating, combined heating-and-ventilation, and air-conditioning systems above 70 kW. Art 27(2)-(3) place duties on those importing, manufacturing and selling energy-using appliances/products. Where a manufacturer generates heat/electricity for sale it becomes an 'energetikos įmonė' (energy company) and bears the operator/reserve-stock duties (e.g. Art 29). Most price, licensing and reporting duties fall on energy companies (energetikos įmonės) and the regulator (Valstybinė energetikos reguliavimo taryba — the State Energy Regulatory Council, 'Taryba'), so those reach manufacturing INDIRECTLY as an energy consumer (Art 16, Art 19).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(4)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Įmonės, eksploatuojančios katilus ... didesnė kaip 0,4 MW"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(6)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "šildymo sistemų ... didesnė kaip 70 kW"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(2)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "buitiniai prietaisai ... energijos vartojimo efektyvumo ženklinimo etiketes"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "applies_to_whom": {
+          "value": "Enterprises operating boilers and other energy-resource-consuming installations with rated (nominal) thermal power greater than 0.4 MW (Art 27(4)); owners/operators of buildings with installed heating or combined heating-and-ventilation systems above 70 kW rated output, gas-fired boilers, and air-conditioning/combined systems above 70 kW (Art 27(6)); persons importing, manufacturing and selling household appliances that use electricity or other energy (Art 27(2)) and energy-related products with significant direct/indirect impact on energy consumption (Art 27(3)). 'Vardinė (nominali) šiluminė galia' (rated/nominal thermal power) is defined (Art 2(41)) as the maximum manufacturer-set continuous power a fuel-burning installation can sustain.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(4)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "eksploatuojančios katilus"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 2(41)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Vardinė (nominali) šiluminė galia"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "mandatory_requirements": {
+          "value": "Check energy-resource consumption efficiency of boilers/energy-consuming installations with rated thermal power greater than 0.4 MW in the prescribed manner (Art 27(4)). Ensure building systems meet energy efficiency requirements, verified: heating and combined heating-and-ventilation systems above 70 kW rated output — once every five years; gas-fired boilers — not less than once every four years; air-conditioning and combined air-conditioning/ventilation systems above 70 kW — once every three years (Art 27(6)). Imported, manufactured and sold appliances using electricity or other energy must carry energy efficiency labelling; energy-related products with significant impact on energy consumption must carry an energy efficiency label and a rated-parameters plate (Art 27(2)-(3)). Consumed energy and energy resources must meet quality and composition requirements (Art 17(2)). All produced/consumed energy must be metered by measuring instruments or smart metering systems (Art 30(1)-(2)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(6)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "kartą per penkerius metus ... kartą per ketverius metus ... kartą per trejus metus"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(4)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "tikrina šių įrenginių energijos išteklių vartojimo efektyvumą"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 30",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "energija turi būti įtraukiama į apskaitą"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "exceptions": {
+          "value": "The Art 27(7)-(8) checks of generator/system sizing need not be repeated if the heating/cooling system was not modified and the building's heating/cooling needs did not change in the interim (Art 27(7)-(8)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(7)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "neturi būti atliekamas pakartotinai"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "deadline_timeline": {
+          "value": "Building system efficiency checks recur on fixed intervals: heating/combined heating-and-ventilation systems above 70 kW — once every five years; gas-fired boilers — at least once every four years; air-conditioning/combined systems above 70 kW — once every three years (Art 27(6)). Consolidated version in force from 2026-06-01. No single commencement date for the general efficiency duty is stated in this framework law.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(6)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "kartą per penkerius metus"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "taxes_and_costs": {
+          "value": "No tax or levy is imposed on manufacturing enterprises as energy consumers by this law. A state duty (valstybės rinkliava) set by the Government is payable only for issuing/amending an energy activity licence, permit or attestation (Art 21(9)) — applicable if a manufacturer conducts a regulated energy activity (e.g. self-generation, fuel trade).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 21(9)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "mokama Vyriausybės nustatyto dydžio valstybės rinkliava"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "non_compliance_cost": {
+          "value": "This law's monetary sanctions (Art 36) are addressed to energy companies for breaches of regulated activity and to persons breaching Regulation (EU) No 1227/2011; they do not set a fine on manufacturing enterprises acting purely as energy consumers. The Taryba examines administrative offence cases under the Lithuanian Code of Administrative Offences (Art 8(11)(30)). If a manufacturer conducts regulated energy activity, Art 36(1) fines of up to 10% of annual income apply.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 36(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "iki 10 procentų ... metinių pajamų"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 8(11)(30)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nagrinėja administracinio nusižengimo bylas"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "state_support": {
+          "value": "Art 193 provides that, where electricity and/or natural gas prices rise extremely and threaten national economic stability, state-budget support may be granted to non-household consumers (elektros energijos vartotojams, išskyrus buitinius — electricity consumers other than household consumers — and nebuitiniams gamtinių dujų vartotojams — non-household natural gas consumers) to reduce part of their electricity/gas cost, with funds set in the annual state and municipal budget financial-indicators law; the Government or its authorised institution sets the granting and administration procedure (Art 193(1)-(2)). The Lithuanian Energy Agency (Lietuvos energetikos agentūra) administers and/or implements measures, including financial incentive measures, to increase energy efficiency and security and develop renewables (Art 131(1)(15)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 193",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "parama, skirta daliai nebuitinių vartotojų išlaidų ... sumažinti"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 131(1)(15)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "finansinės paskatos priemones"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "capex_opex": {
+          "value": "The law explicitly requires operating enterprises to carry out efficiency checks of boilers/energy-consuming installations above 0.4 MW (Art 27(4)) and periodic building-system efficiency checks (Art 27(6)) — operational compliance actions. Metering: measuring instruments/smart metering systems for transmitted/distributed/stored energy are installed and operated at their own cost by the energy companies that own those objects, not by consuming manufacturers (Art 30(3)-(4)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(4)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "tikrina šių įrenginių ... efektyvumą"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 30(3)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "savo lėšomis įrengia ir eksploatuoja"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "other_material_discovery": {
+          "value": "The law defines 'Valstybinės svarbos energetikos objektai' (energy objects of state importance) to include power plants and boiler houses of 50 MW and above, refineries processing 50,000 tonnes or more of oil per year, and other large facilities (Art 2(39)); a large-scale manufacturing generation/processing site could fall within this category and its state-importance regime. A pilot energy innovation environment (bandomoji energetikos inovacijų aplinka) allows any person to temporarily test energy innovations under regulatory exemptions and non-application of sanctions (Art 181).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 2(39)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "50 MW ir didesnės galios elektrinės ir katilinės ... 50 000 tonų ir daugiau naftos"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 181",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Bandomoji energetikos inovacijų aplinka"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        }
+      },
+      "key_articles": [
+        "2(39)",
+        "2(41)",
+        "17",
+        "27",
+        "29",
+        "30",
+        "131",
+        "181",
+        "193"
+      ]
+    },
+    "retail_wholesale": {
+      "fields": {
+        "effect_on_energy_decisions": {
+          "value": "DIRECT for fuel and LPG retail/wholesale enterprises. Trade in non-packaged oil products and in liquefied petroleum gas requires permits and imposes duties directly on the trading enterprises (Art 24, Art 23). Petrol stations (degalinės) are named explicitly (Art 24(2)). General retail enterprises also bear duties as building/equipment operators (Art 27(4), Art 27(6)) and, when importing/manufacturing/selling appliances, the labelling duties (Art 27(2)-(3)). Retail enterprises as non-household consumers are reached INDIRECTLY through obligations on suppliers and the State (Art 16, Art 193).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Leidimai verstis prekyba nefasuotais naftos produktais"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 23",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Leidimai verstis prekyba suskystintomis naftos dujomis"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "applies_to_whom": {
+          "value": "Persons trading in non-packaged oil products: holders of a permit for wholesale trade in non-packaged oil products (leidimas verstis didmenine prekyba nefasuotais naftos produktais) and a permit for retail trade in non-packaged oil products (leidimas verstis mažmenine prekyba nefasuotais naftos produktais), the latter naming each point of sale (degalinė — petrol station) (Art 24(1)-(2)). Persons trading in LPG: holders of a permit for wholesale trade in LPG and a permit for retail trade in LPG naming the specific place(s) of sale (Art 23(1)-(2)). Energy companies engaged in centralized LPG supply to household consumers (Art 191). Enterprises operating boilers/energy-consuming installations above 0.4 MW (Art 27(4)) and sellers/importers of energy-using appliances (Art 27(2)-(3)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(2)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nurodoma kiekviena prekybos vieta (degalinė)"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 23(2)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nurodoma konkreti prekybos vieta"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "mandatory_requirements": {
+          "value": "Hold the relevant permit; energy activity without a licence/permit/attestation is prohibited, as is activity while a permit is suspended (Art 20(3)). Wholesale oil-product traders must: keep the prescribed technological/financial/managerial capacities; have no criminal record for listed offences; have no tax arrears/overdue obligations exceeding EUR 10,000; meet minimum reliable-taxpayer criteria (Art 24(4)); hold and maintain the prescribed obligation-fulfilment security (see below); not sell/store/transport oil products whose acquisition is undocumented or that fail mandatory/environmental quality standards; buy in wholesale only from permit holders; conduct annual financial-statement audit within four months and submit the auditor's conclusions to the Taryba (Art 24(5)). LPG traders must: not sell/store/transport LPG whose acquisition is undocumented; not sell LPG failing quality standards; use compliant cylinders/pressure equipment; run an emergency service or contract for one; supply centralized LPG at prices set under Art 191(3); keep separate regulated-activity accounts and pass audit; complete annual financial-statement audit within four months (Art 23(6)). Elektros/gamtinių dujų įrenginių įrengimo attestation holders must hold professional civil liability insurance (Art 221).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 20(3)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Energetikos veikla be licencijos, leidimo ar atestato ... draudžiama"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(5)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "leidimą verstis prekyba nefasuotais naftos produktais turinti energetikos įmonė privalo"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 23(6)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Leidimą verstis prekyba suskystintomis naftos dujomis turinti energetikos įmonė privalo"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "exceptions": {
+          "value": "Retail trade in LPG does not require the Art 23(1)(2) permit if all conditions are met: the unlicensed operator has a purchase-sale contract with a licensed LPG retailer; the unlicensed operator has a purchase-sale contract with the end-buyer; and the licensed permit holder physically supplies the LPG to the end-buyer at the point of sale (degalinė) (Art 23(10)). An equivalent exemption applies to retail trade in non-packaged oil products (Art 24(16)). The Lithuanian Energy Agency's activity under the Oil Products and Oil State Reserves Law is not deemed wholesale oil-product trade and needs no wholesale permit (Art 24(15)). For LPG wholesale-security requirements, if tax arrears are deferred or disputed the person is deemed to have none (Art 24(9)(2)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 23(10)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "neprivaloma įsigyti leidimo"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(16)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "neprivaloma įsigyti leidimo, nurodyto šio straipsnio 1 dalies 4 punkte"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "deadline_timeline": {
+          "value": "A licence/permit/attestation is issued (or a reasoned refusal given) within 30 calendar days of a properly documented application (Art 21(1)); for a permit obtained by declaration, the right arises the day after the declaration is filed (Art 21(1)). Annual financial-statement audit of LPG and oil-product traders must be completed within four months after the financial year-end and conclusions submitted to the Taryba (Art 23(6)(11), Art 24(5)(11)). Centralized LPG price project must reach the Taryba at least 60 days before the price's expiry; the Taryba approves within 30 calendar days; approved prices apply for 12 months (Art 191(3)). Obligation-fulfilment security document for wholesale oil-product traders must be renewed before its expiry (Art 24(13)). Consolidated version in force from 2026-06-01.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 21(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "ne vėliau kaip per 30 kalendorinių dienų"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 191(3)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "ne vėliau kaip likus 60 dienų ... galioja 12 mėnesių"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "taxes_and_costs": {
+          "value": "State duty (valstybės rinkliava) of a Government-set amount is payable for issuing/amending a licence, permit or attestation (Art 21(9)). A person seeking a wholesale non-packaged-oil-products permit must lodge with the State Tax Inspectorate a valid surety insurance, suretyship or guarantee (obligation-fulfilment security) worth one million euros (EUR 1,000,000) (Art 24(8)); this may be reduced to EUR 100,000 if the applicant has own capital of at least EUR 250,000, has no tax arrears/overdue obligations exceeding EUR 1,500, and has carried on wholesale oil-product trade for at least one year (Art 24(9)). Elektros/gamtinių dujų įrenginių įrengimo attestation holders must carry professional civil liability insurance with a minimum sum not less than ten thousand euros (EUR 10,000) per year (Art 221(13)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(8)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "vieno milijono eurų vertės galiojantį laidavimo draudimą"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(9)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "sumažinamas iki 100 tūkstančių eurų"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 221(13)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "ne mažesnė kaip dešimt tūkstančių eurų metams"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "non_compliance_cost": {
+          "value": "Trading in LPG without the required LPG-trade permit: monetary fine up to 10% of the income earned by the enterprise conducting LPG trade in the preceding financial year (or shorter period if operating less than one year); decision by the Taryba (Art 23(9)). Trading in oil products without the required non-packaged-oil-products permit: monetary fine up to 10% of the enterprise's activity income earned in the preceding financial year (or shorter period); decision by the Taryba (Art 24(14)). General regulated-activity sanctions (Art 36(1)): up to 10% of annual income (from the specific regulated activity in which the breach occurred) for failing to publish mandatory information, breaching/failing to perform regulated-activity conditions, breaching security/reliability/non-discrimination principles, or breaching activity-separation requirements. Permit suspension applies inter alia where wholesale oil-product traders' tax arrears exceed EUR 10,000 (Art 21(5)(6)) or where unregistered tanks/unsealed meters are found at oil-product trading premises (Art 21(5)(7)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 23(9)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "iki 10 procentų prekybos suskystintomis naftos dujomis veiklą vykdančio ūkio subjekto pajamų"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(14)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "iki 10 procentų ... veiklos pajamų"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 36(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "iki 10 procentų ... metinių pajamų"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "state_support": {
+          "value": "Art 193 state-budget support to reduce part of energy costs is available to non-household electricity consumers and non-household natural gas consumers — a category that includes retail/wholesale enterprises as end-users (Art 193(1)). The Lithuanian Energy Agency administers/implements measures including financial incentives for energy efficiency and renewables (Art 131(1)(15)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 193(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nebuitiniams ... vartotojams ... parama"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "capex_opex": {
+          "value": "LPG traders must have an emergency service or a contract with an entity authorised to perform accident (disruption) localisation and liquidation works, and use cylinders/pressure equipment meeting requirements (Art 23(6)(2)-(3)). Wholesale oil-product traders must lodge and maintain the obligation-fulfilment security and, where required, accumulate oil-product state reserves (Art 24(5)(3),(9)). Attestation holders must maintain professional civil liability insurance and, if the policy ends early, conclude a new one within 10 working days (Art 221(12)). These are stated as required actions.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 23(6)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "turėti avarinę tarnybą arba sutartį"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 221(12)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "per 10 darbo dienų ... sudaryti naują draudimo sutartį"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "other_material_discovery": {
+          "value": "Centralized LPG prices supplied to household consumers are state-regulated (Art 191); price recalculation is triggered when the difference between the acquisition price built into the approved price and the projected current-year acquisition price is 20% or more (Art 191(3)(4)); prices may be recalculated once per calendar quarter. If an unlicensed retail operator's activity involves issuing payment instruments (including limited-use), the Law on Payments applies (Art 23(11), Art 24(17)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 191(3)(4)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "20 procentų ar didesnis"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 24(17)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "taikomas Mokėjimų įstatymas"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        }
+      },
+      "key_articles": [
+        "20",
+        "21",
+        "23",
+        "24",
+        "191",
+        "193",
+        "221",
+        "27",
+        "36"
+      ]
+    },
+    "agriculture": {
+      "fields": {
+        "effect_on_energy_decisions": {
+          "value": "Predominantly INDIRECT. This framework law places no duty specific to primary agricultural producers. Farms are reached as energy consumers through duties on energy companies (energetikos įmonės) and the State (Art 16, Art 193). DIRECT duties arise only where an agricultural enterprise operates energy equipment: Art 27(4) requires any enterprise operating boilers/energy-resource-consuming installations with rated thermal power greater than 0.4 MW to check their efficiency, and Art 27(6) requires building heating/air-conditioning system efficiency checks above 70 kW. A farm producing biogas/electricity/heat for sale becomes an energy company and bears the corresponding operator duties (e.g. Art 29 reserve fuel stocks where combined heat/electricity generation capacity exceeds 5 MW).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(4)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Įmonės, eksploatuojančios katilus ... 0,4 MW"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 193(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nebuitiniams ... vartotojams"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "applies_to_whom": {
+          "value": "As energy consumers ('vartotojai' — persons whose installations are connected to energy companies' objects and who buy energy for consumption, Art 2(21)). Directly, only where the farm is an enterprise operating boilers/energy-consuming installations above 0.4 MW (Art 27(4)) or a building system above 70 kW (Art 27(6)). Where a farm generates heat/electricity for sale with combined generation capacity above 5 MW, the reserve-stock duty of Art 29(1) applies (with exemptions for solar, wind, hydro, geothermal, and certain waste-to-energy technologies).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 2(21)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Energijos vartotojas"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 29(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "bendra galia yra didesnė kaip 5 MW"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "mandatory_requirements": {
+          "value": "No agriculture-specific obligation. Generally applicable: efficiency check of boilers/energy-consuming installations above 0.4 MW (Art 27(4)); building system efficiency checks above 70 kW at fixed intervals (Art 27(6)); consumed energy must meet quality/composition requirements (Art 17(2)); metering of energy (Art 30). If acting as an energy company generating for sale with capacity above 5 MW: hold reserve energy-resource stocks for the cold period not less than the average consumption over 10 calendar days, computed from the three preceding years' cold-period average (Art 29(1),(3)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 29(3)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "ne mažesnis, negu ... per 10 kalendorinių dienų"
+            },
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 27(6)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "tikrinama"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "exceptions": {
+          "value": "The Art 29(1) reserve-stock duty does not apply to energy companies generating electricity from resources that cannot be stored due to source technical features — solar, wind, hydro, geothermal energy, or industrial/municipal waste suitable for energy where the incineration plant technology does not allow separate burning of other fuel (Art 29(1)). Building system sizing checks need not be repeated absent system modification or changed heating/cooling needs (Art 27(7)-(8)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 29(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "netaikoma ... saulės energija, vėjo energija, hidroenergija, geoterminė energija"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "deadline_timeline": {
+          "value": "Building efficiency check intervals as in Art 27(6) (five/four/three years). Reserve stock cold period runs 1 November to 31 March inclusive; warm period 1 April to 31 October inclusive (Art 29(3)-(4)). Consolidated version in force from 2026-06-01. No agriculture-specific commencement date.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 29(3)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nuo lapkričio 1 dienos iki kovo 31 dienos imtinai"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "taxes_and_costs": {
+          "value": "No tax or levy is imposed on agricultural enterprises as energy consumers by this law. State duty for licence/permit/attestation issuance/amendment (Art 21(9)) applies only if the farm conducts a regulated energy activity.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 21(9)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "valstybės rinkliava"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "non_compliance_cost": {
+          "value": "No penalty is imposed on agricultural enterprises as pure energy consumers by this law. The Art 36 sanctions apply to energy companies conducting regulated activity (e.g. a farm-based energy producer): up to 10% of annual income from the specific regulated activity (Art 36(1)). Administrative offence cases are heard under the Code of Administrative Offences (Art 8(11)(30)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 36(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "iki 10 procentų ... metinių pajamų"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "state_support": {
+          "value": "Art 193 state-budget support to reduce part of energy costs is available to non-household electricity consumers and non-household natural gas consumers — a category that includes agricultural enterprises as end-users (Art 193(1)). The Lithuanian Energy Agency administers/implements measures including financial incentives for energy efficiency and renewables development (Art 131(1)(15)).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 193(1)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "nebuitiniams ... vartotojams ... parama"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "capex_opex": {
+          "value": "Where an agricultural producer generates heat/electricity for sale with combined capacity above 5 MW, it must at its own cost accumulate, store and renew reserve energy-resource stocks; where it uses non-storable resources it must contract with another heat producer in the same supply system for reserve heat production (Art 29(1)-(2)). Otherwise no capex/opex is explicitly required of agriculture by this law beyond the efficiency checks (Art 27).",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 29(2)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "energetikos įmonių ... lėšomis"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        },
+        "other_material_discovery": {
+          "value": "The law does not name agriculture, farming, forestry, fisheries or agricultural biogas/biomass producers as a distinct duty-bearing category; agriculture is captured only via the generic 'vartotojas' (consumer) and 'energetikos įmonė' (energy company) concepts. This field is otherwise empty because no agriculture-specific provision exists in the instrument.",
+          "sources": [
+            {
+              "doc_id": "lt-energy",
+              "article": "Art 2(21)",
+              "char_start": null,
+              "char_end": null,
+              "snippet": "Energijos vartotojas"
+            }
+          ],
+          "status": "supported",
+          "authored_by": "model"
+        }
+      },
+      "key_articles": [
+        "2(21)",
+        "17",
+        "27",
+        "29",
+        "131",
+        "193"
+      ]
+    }
+  },
+  "thresholds": [
+    {
+      "description": "Power plants and boiler houses deemed energy objects of state importance",
+      "value": "50 MW",
+      "unit": "MW (and larger)",
+      "applies_to": "electricity/heat generation facilities",
+      "article": "Art 2(39)"
+    },
+    {
+      "description": "Electricity transmission networks deemed of state importance",
+      "value": "110 kV",
+      "unit": "kV (and higher voltage)",
+      "applies_to": "electricity transmission networks and technological appurtenances",
+      "article": "Art 2(39)"
+    },
+    {
+      "description": "Natural gas storage deemed of state importance",
+      "value": "25 000 000",
+      "unit": "cubic metres (and larger)",
+      "applies_to": "natural gas storage facilities",
+      "article": "Art 2(39)"
+    },
+    {
+      "description": "LNG import terminal regasification capacity deemed of state importance",
+      "value": "0,5 mlrd.",
+      "unit": "cubic metres per year (or larger)",
+      "applies_to": "LNG import terminals and storage",
+      "article": "Art 2(39)"
+    },
+    {
+      "description": "Oil refineries deemed of state importance",
+      "value": "50 000 tonų",
+      "unit": "tonnes of oil per year (and more)",
+      "applies_to": "oil refining enterprises",
+      "article": "Art 2(39)"
+    },
+    {
+      "description": "Oil/oil-product terminals and storage deemed of state importance",
+      "value": "10 000",
+      "unit": "cubic metres (and larger)",
+      "applies_to": "oil and oil-product terminals and storage",
+      "article": "Art 2(39)"
+    },
+    {
+      "description": "Taryba chairman salary in multiples of the national average gross monthly wage",
+      "value": "5",
+      "unit": "times the national average gross monthly wage",
+      "applies_to": "Taryba chairman",
+      "article": "Art 8(6)"
+    },
+    {
+      "description": "Taryba deputy chairman salary",
+      "value": "95",
+      "unit": "percent of chairman's salary",
+      "applies_to": "Taryba deputy chairman",
+      "article": "Art 8(6)"
+    },
+    {
+      "description": "Taryba member salary",
+      "value": "90",
+      "unit": "percent of chairman's salary",
+      "applies_to": "Taryba members",
+      "article": "Art 8(6)"
+    },
+    {
+      "description": "Taryba income levy on heat transmission activity revenue",
+      "value": "2,19",
+      "unit": "percent of heat transmission revenue",
+      "applies_to": "heat transmission energy companies",
+      "article": "Art 8(18)(1)"
+    },
+    {
+      "description": "Taryba income levy on electricity transmission and distribution revenue",
+      "value": "0,59",
+      "unit": "percent of electricity transmission and distribution revenue",
+      "applies_to": "electricity transmission/distribution companies and certain public-interest-service providers",
+      "article": "Art 8(18)(1)"
+    },
+    {
+      "description": "Taryba income levy on gas liquefaction/regasification, transmission and distribution revenue",
+      "value": "1,37",
+      "unit": "percent of natural gas activity revenue",
+      "applies_to": "natural gas skystinimo/perdavimo/skirstymo companies",
+      "article": "Art 8(18)(1)"
+    },
+    {
+      "description": "Late-payment interest (delspinigiai) on unpaid Taryba levy amounts",
+      "value": "0,05",
+      "unit": "percent per day of delay",
+      "applies_to": "persons paying the Taryba levy late",
+      "article": "Art 8(18)(4)"
+    },
+    {
+      "description": "Centralized LPG price recalculation trigger (difference between built-in and projected acquisition price)",
+      "value": "20",
+      "unit": "percent or greater",
+      "applies_to": "energy company with LPG retail permit supplying centralized LPG",
+      "article": "Art 191(3)(4)"
+    },
+    {
+      "description": "Validity period of Taryba-approved centralized LPG prices",
+      "value": "12",
+      "unit": "months",
+      "applies_to": "centralized LPG supply",
+      "article": "Art 191(3)(3)"
+    },
+    {
+      "description": "Household electricity/gas tariff rise triggering partial compensation",
+      "value": "40",
+      "unit": "percent (more than)",
+      "applies_to": "electricity/gas household consumers (compensation mechanism)",
+      "article": "Art 192(1)"
+    },
+    {
+      "description": "Maximum partial compensation of final electricity price",
+      "value": "60",
+      "unit": "percent of final electricity price",
+      "applies_to": "electricity household consumers",
+      "article": "Art 192(1)"
+    },
+    {
+      "description": "Maximum partial compensation of final natural gas price",
+      "value": "80",
+      "unit": "percent of final gas price",
+      "applies_to": "natural gas household consumers",
+      "article": "Art 192(1)"
+    },
+    {
+      "description": "Operator size threshold for administering the household compensation",
+      "value": "100 000",
+      "unit": "customers (more than)",
+      "applies_to": "electricity distribution / gas distribution system operators",
+      "article": "Art 192(5)"
+    },
+    {
+      "description": "Tax arrears/overdue obligations triggering permit suspension for wholesale oil-product traders",
+      "value": "10 tūkstančių eurų",
+      "unit": "EUR (exceeds)",
+      "applies_to": "wholesale non-packaged oil-product permit holders",
+      "article": "Art 21(5)(6)"
+    },
+    {
+      "description": "Standard time to issue/refuse a licence, permit or attestation",
+      "value": "30",
+      "unit": "calendar days",
+      "applies_to": "licence/permit/attestation applicants",
+      "article": "Art 21(1)"
+    },
+    {
+      "description": "Shareholding making a participant relevant for criminal-record checks",
+      "value": "10",
+      "unit": "percent of shares/units/contributions (not less than)",
+      "applies_to": "permit-holding legal persons and their participants",
+      "article": "Art 21(5)(4)"
+    },
+    {
+      "description": "Obligation-fulfilment security for wholesale non-packaged oil-product permit",
+      "value": "vieno milijono eurų",
+      "unit": "EUR (one million)",
+      "applies_to": "applicants for wholesale oil-product trade permit",
+      "article": "Art 24(8)"
+    },
+    {
+      "description": "Reduced obligation-fulfilment security",
+      "value": "100 tūkstančių eurų",
+      "unit": "EUR (100,000)",
+      "applies_to": "wholesale oil-product traders meeting Art 24(9) conditions",
+      "article": "Art 24(9)"
+    },
+    {
+      "description": "Minimum own capital for reduced security",
+      "value": "250 tūkstančių eurų",
+      "unit": "EUR (not less than)",
+      "applies_to": "wholesale oil-product traders seeking reduced security",
+      "article": "Art 24(9)(1)"
+    },
+    {
+      "description": "Tax arrears ceiling for reduced-security eligibility",
+      "value": "1 500 eurų",
+      "unit": "EUR (exceeds)",
+      "applies_to": "wholesale oil-product traders seeking reduced security",
+      "article": "Art 24(9)(2)"
+    },
+    {
+      "description": "Minimum prior trading period for reduced security",
+      "value": "vienus metus",
+      "unit": "one year (not shorter)",
+      "applies_to": "wholesale oil-product traders seeking reduced security",
+      "article": "Art 24(9)(3)"
+    },
+    {
+      "description": "Minimum professional civil liability insurance sum for attestation holders",
+      "value": "dešimt tūkstančių eurų",
+      "unit": "EUR per year (not less than)",
+      "applies_to": "electric/gas installation-installation attestation holders",
+      "article": "Art 221(13)"
+    },
+    {
+      "description": "Minimum period for claims after insurance contract end",
+      "value": "24",
+      "unit": "months (not shorter)",
+      "applies_to": "attestation holders' civil liability insurance",
+      "article": "Art 221(3)"
+    },
+    {
+      "description": "Rated thermal power triggering boiler/installation efficiency checks",
+      "value": "0,4 MW",
+      "unit": "MW (greater than)",
+      "applies_to": "enterprises operating boilers/energy-consuming installations",
+      "article": "Art 27(4)"
+    },
+    {
+      "description": "Rated output triggering heating/combined heating-ventilation system checks",
+      "value": "70 kW",
+      "unit": "kW (greater than)",
+      "applies_to": "building heating and combined heating-ventilation systems",
+      "article": "Art 27(6)(1)"
+    },
+    {
+      "description": "Heating/combined heating-ventilation system check interval",
+      "value": "penkerius metus",
+      "unit": "once every five years",
+      "applies_to": "systems above 70 kW",
+      "article": "Art 27(6)(1)"
+    },
+    {
+      "description": "Gas-fired boiler check interval",
+      "value": "ketverius metus",
+      "unit": "not less than once every four years",
+      "applies_to": "gas-fired boilers in buildings",
+      "article": "Art 27(6)(2)"
+    },
+    {
+      "description": "Air-conditioning/combined air-conditioning-ventilation system check interval",
+      "value": "trejus metus",
+      "unit": "once every three years",
+      "applies_to": "air-conditioning systems above 70 kW",
+      "article": "Art 27(6)(3)"
+    },
+    {
+      "description": "Combined heat/electricity generation capacity triggering reserve fuel stock duty",
+      "value": "5 MW",
+      "unit": "MW (greater than)",
+      "applies_to": "energy companies generating heat/electricity for sale",
+      "article": "Art 29(1)"
+    },
+    {
+      "description": "Reserve energy-resource stock for cold period",
+      "value": "10",
+      "unit": "calendar days of average consumption",
+      "applies_to": "energy companies above 5 MW capacity",
+      "article": "Art 29(3)"
+    },
+    {
+      "description": "Cold period of the year",
+      "value": "1 November – 31 March inclusive",
+      "unit": "date range",
+      "applies_to": "reserve fuel stock calculation",
+      "article": "Art 29(3)"
+    },
+    {
+      "description": "Warm period of the year",
+      "value": "1 April – 31 October inclusive",
+      "unit": "date range",
+      "applies_to": "reserve fuel stock determination",
+      "article": "Art 29(4)"
+    },
+    {
+      "description": "Data retention period for supply transaction data",
+      "value": "penkerius metus",
+      "unit": "at least five years",
+      "applies_to": "energy companies conducting energy/energy-resource supply",
+      "article": "Art 31(1)"
+    },
+    {
+      "description": "Debt recovery limit for consumer arrears due to energy company fault",
+      "value": "du mėnesius",
+      "unit": "months preceding current month (no more than)",
+      "applies_to": "consumer debts for consumed energy",
+      "article": "Art 301"
+    },
+    {
+      "description": "Consumer complaint reply time by energy company",
+      "value": "30",
+      "unit": "days",
+      "applies_to": "energy companies handling consumer complaints",
+      "article": "Art 34(2)"
+    }
+  ],
+  "penalties": [
+    {
+      "description": "Trading in LPG without the required LPG-trade permit",
+      "amount": "up to 10% of the LPG-trading enterprise's income earned in the preceding financial year (or shorter period if operating less than one year)",
+      "trigger": "conducting LPG trade without a permit",
+      "article": "Art 23(9)"
+    },
+    {
+      "description": "Trading in non-packaged oil products without the required permit",
+      "amount": "up to 10% of the enterprise's activity income earned in the preceding financial year (or shorter period)",
+      "trigger": "conducting oil-product trade without a permit",
+      "article": "Art 24(14)"
+    },
+    {
+      "description": "Non-publication of mandatory info; non-provision of information; false/incomplete info to a vertically integrated undertaking/network operator",
+      "amount": "up to 10% of the energy company's annual income (for other energy activity, up to 10% of income from the specific regulated activity in which the breach occurred)",
+      "trigger": "information disclosure breaches in regulated activity",
+      "article": "Art 36(1)(1)"
+    },
+    {
+      "description": "Breach/non-performance of regulated activity conditions or of Taryba orders/obligations",
+      "amount": "up to 10% of the energy company's annual income (or 10% of income from the specific regulated activity)",
+      "trigger": "breach of regulated-activity conditions or non-compliance with orders",
+      "article": "Art 36(1)(2)"
+    },
+    {
+      "description": "Breach of safety/reliability and consumer non-discrimination principles or repeated breach within calendar year",
+      "amount": "up to 10% of the energy company's annual income (or 10% of income from the specific regulated activity)",
+      "trigger": "safety/reliability/non-discrimination breach or repeat breach",
+      "article": "Art 36(1)(3)"
+    },
+    {
+      "description": "Breach of transmission/distribution activity independence and unbundling requirements",
+      "amount": "up to 10% of the vertically integrated undertaking's/network operator's annual income",
+      "trigger": "breach of activity-separation/independence requirements",
+      "article": "Art 36(1)(4)"
+    },
+    {
+      "description": "Non-compliance with heating/hot-water system maintainer requirements (Heat Sector Law)",
+      "amount": "up to 10% of the maintainer's/operator's annual income earned in the preceding financial year",
+      "trigger": "breach of Heat Sector Law maintainer requirements",
+      "article": "Art 36(1)(5)"
+    },
+    {
+      "description": "Legal persons — breach of Reg (EU) 1227/2011 Arts 8 and 9",
+      "amount": "up to 1% of the legal person's total annual income in the preceding financial year, or up to EUR 20,000 if no prior-year income, or application to court for temporary restriction of wholesale energy market activity",
+      "trigger": "breach of REMIT Arts 8-9",
+      "article": "Art 36(2)(1)(a)"
+    },
+    {
+      "description": "Legal persons — breach of Reg (EU) 1227/2011 Arts 4 and 15",
+      "amount": "up to 2% of total annual income in the preceding financial year, or up to EUR 40,000 if no prior-year income, or court application for temporary market-activity restriction",
+      "trigger": "breach of REMIT Arts 4 and 15",
+      "article": "Art 36(2)(1)(b)"
+    },
+    {
+      "description": "Legal persons — breach of Reg (EU) 1227/2011 Arts 3 and 5",
+      "amount": "up to 15% of total annual income in the preceding financial year, or up to EUR 300,000 if no prior-year income, or court application for temporary market-activity restriction",
+      "trigger": "breach of REMIT Arts 3 and 5",
+      "article": "Art 36(2)(1)(c)"
+    },
+    {
+      "description": "Natural persons — breach of Reg (EU) 1227/2011 Arts 8 and 9",
+      "amount": "up to EUR 500,000",
+      "trigger": "breach of REMIT Arts 8-9",
+      "article": "Art 36(2)(2)(a)"
+    },
+    {
+      "description": "Natural persons — breach of Reg (EU) 1227/2011 Arts 4 and 15",
+      "amount": "up to EUR 1,000,000",
+      "trigger": "breach of REMIT Arts 4 and 15",
+      "article": "Art 36(2)(2)(b)"
+    },
+    {
+      "description": "Natural persons — breach of Reg (EU) 1227/2011 Arts 3 and 5",
+      "amount": "up to EUR 5,000,000",
+      "trigger": "breach of REMIT Arts 3 and 5",
+      "article": "Art 36(2)(2)(c)"
+    },
+    {
+      "description": "Periodic penalty for refusal to provide information in a REMIT investigation",
+      "amount": "legal person: 3% of average daily income of the preceding financial year per day of continued breach; natural person: 2% of average daily income of the preceding calendar year per day; imposed for up to six months",
+      "trigger": "refusal to supply information to the Taryba",
+      "article": "Art 36(21)"
+    },
+    {
+      "description": "Non-compliance with Taryba/authorised officers' lawful requirements during inspections (Art 241 actions)",
+      "amount": "energy companies: up to 0.5% of annual income earned in the preceding financial year; other legal and natural persons: up to EUR 6,000",
+      "trigger": "failure to comply with inspection requirements",
+      "article": "Art 36(3)"
+    },
+    {
+      "description": "Enhanced fine where gains/avoided losses/damage exceed standard REMIT fines",
+      "amount": "up to double the income, other pecuniary benefit, avoided losses and/or damage caused; but not exceeding 20% of the legal person's preceding financial year annual turnover or 20% of the natural person's preceding calendar year annual income",
+      "trigger": "REMIT breaches producing gains/avoided losses/damage above standard fine levels",
+      "article": "Art 36(4)"
+    },
+    {
+      "description": "Independent electricity supplier failing to repay compensation and interest to state budget",
+      "amount": "the calculated household compensation sum plus interest at the Bank of Lithuania published rates for euro-area non-financial and household euro loans",
+      "trigger": "guaranteed-supply triggered by independent supplier default",
+      "article": "Art 192(16)-(17)"
+    }
+  ],
+  "cross_references": [
+    {
+      "instrument": "Regulation (EU) No 1227/2011 (REMIT — wholesale energy market integrity and transparency)",
+      "note": "Basis for Taryba investigations and sanctions in Art 36(2), Art 241, Art 261"
+    },
+    {
+      "instrument": "Elektros energetikos įstatymas (Law on Electricity)",
+      "note": "Defines terms and regulated-activity conditions cross-referenced in Art 2, Art 192, Art 21"
+    },
+    {
+      "instrument": "Gamtinių dujų įstatymas (Law on Natural Gas)",
+      "note": "Regulated-activity obligations and reporting cross-referenced in Art 161, Art 8"
+    },
+    {
+      "instrument": "Lietuvos Respublikos naftos produktų ir naftos valstybės atsargų įstatymas (Oil Products and Oil State Reserves Law)",
+      "note": "Referenced re Lithuanian Energy Agency activity not being wholesale trade (Art 24(15))"
+    },
+    {
+      "instrument": "Directive (EU) 2023/1791 (Energy Efficiency); Directive (EU) 2018/2001 (Renewables); Directive (EU) 2019/944; Directive 2010/31/EU (Buildings)",
+      "note": "EU acts implemented, listed in the annex"
+    },
+    {
+      "instrument": "Regulation (EU) 2019/942 (ACER); Regulation (EU) 2019/943; Regulation (EU) 2024/1789",
+      "note": "EU acts implemented and referenced re Taryba cooperation and efficiency-first principle (Art 8(111), Art 26)"
+    },
+    {
+      "instrument": "Lietuvos Respublikos administracinių nusižengimų kodeksas (Code of Administrative Offences)",
+      "note": "Administrative offence cases heard by the Taryba (Art 8(11)(30))"
+    },
+    {
+      "instrument": "Mokėjimų įstatymas (Law on Payments)",
+      "note": "Applies to unlicensed retail operators issuing payment instruments (Art 23(11), Art 24(17))"
+    }
+  ],
+  "provenance": {
+    "analyze_model": "claude-opus-4-8",
+    "verify_model": "claude-opus-4-8",
+    "generated_at": "2026-07-02T14:48:08.188701Z",
+    "phase": "enriched"
+  }
+}

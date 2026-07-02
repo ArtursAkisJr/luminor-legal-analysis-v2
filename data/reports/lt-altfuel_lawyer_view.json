@@ -1,0 +1,812 @@
+{
+  "cell_id": "lt-altfuel",
+  "regulation": {
+    "id": "lt-altfuel",
+    "title": "Lietuvos Respublikos alternatyviųjų degalų įstatymas (Law on Alternative Fuels) No. XIV-196",
+    "jurisdiction": "LT",
+    "instrument_type": "law",
+    "status": "in_force",
+    "consolidated_version": "2026-05-22",
+    "source_doc_ids": [
+      "lt-altfuel"
+    ]
+  },
+  "provenance": {
+    "phase": "enriched",
+    "analyze_model": "claude-opus-4-8",
+    "generated_at": "2026-07-02T14:42:28.187563+00:00"
+  },
+  "thresholds": [
+    {
+      "description": "renewable energy share in transport sector by 2030 vs gross final transport energy consumption",
+      "value": "ne mažiau kaip 29 procentus (at least 29 percent)",
+      "unit": "% of transport-sector final energy",
+      "applies_to": "national target",
+      "article": "Art 1(2)"
+    },
+    {
+      "description": "reduction of oil-fuel consumption in road transport by 2030 vs 2021",
+      "value": "ne mažiau kaip 39 procentais (at least 39 percent)",
+      "unit": "% reduction",
+      "applies_to": "national target",
+      "article": "Art 1(2)"
+    },
+    {
+      "description": "clean M1/M2/N1 vehicles (M1 passenger cars, M2 small buses, N1 light goods vehicles ≤3.5t) share in public procurement 2021-08-02 to 2025-12-31",
+      "value": "ne mažiau kaip 60 procentų (at least 60 percent)",
+      "unit": "% of category vehicles procured",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(3)(1)"
+    },
+    {
+      "description": "clean N2/N3 vehicles (N2 goods 3.5-12t, N3 goods >12t) share in public procurement 2021-08-02 to 2025-12-31",
+      "value": "ne mažiau kaip 8 procentus (at least 8 percent)",
+      "unit": "% of category vehicles procured",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(3)(2)"
+    },
+    {
+      "description": "clean M3 vehicles (large buses/coaches) share in public procurement 2021-08-02 to 2025-12-31",
+      "value": "ne mažiau kaip 80 procentų (at least 80 percent)",
+      "unit": "% of category vehicles procured",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(3)(3)"
+    },
+    {
+      "description": "clean M1/M2/N1 vehicles share in public procurement 2026-01-01 to 2030-12-31",
+      "value": "100 procentų (100 percent)",
+      "unit": "% of category vehicles procured",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(4)(1)"
+    },
+    {
+      "description": "clean N2/N3 vehicles share in public procurement 2026-01-01 to 2030-12-31",
+      "value": "ne mažiau kaip 16 procentų (at least 16 percent)",
+      "unit": "% of category vehicles procured",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(4)(2)"
+    },
+    {
+      "description": "clean M3 vehicles share in public procurement 2026-01-01 to 2030-12-31",
+      "value": "100 procentų (100 percent)",
+      "unit": "% of category vehicles procured",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(4)(3)"
+    },
+    {
+      "description": "zero-emission heavy M3 vehicles share of M3 procurements per year",
+      "value": "ne mažiau kaip 50 procentų (at least 50 percent)",
+      "unit": "% of M3 procurements",
+      "applies_to": "contracting authorities/entities",
+      "article": "Art 15(5)"
+    },
+    {
+      "description": "renewable-fuel (DAEI) energy-value share of fuel supplier's total transport fuel from 2025",
+      "value": "ne mažiau kaip 8,6 procentinio punkto; ne mažiau kaip 1 procentinį punktą advanced biofuels/RFNBO",
+      "unit": "percentage points",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(1)(1)"
+    },
+    {
+      "description": "renewable-fuel (DAEI) share from 2026",
+      "value": "ne mažiau kaip 10 procentinių punktų; ne mažiau kaip 1,2 procentinio punkto advanced/RFNBO",
+      "unit": "percentage points",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(1)(2)"
+    },
+    {
+      "description": "renewable-fuel (DAEI) share from 2027",
+      "value": "ne mažiau kaip 13 procentinių punktų; ne mažiau kaip 1,6 procentinio punkto advanced/RFNBO",
+      "unit": "percentage points",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(1)(3)"
+    },
+    {
+      "description": "renewable-fuel (DAEI) share from 2028",
+      "value": "ne mažiau kaip 16 procentinių punktų; ne mažiau kaip 2,2 procentinio punkto advanced/RFNBO",
+      "unit": "percentage points",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(1)(4)"
+    },
+    {
+      "description": "renewable-fuel (DAEI) share from 2029",
+      "value": "ne mažiau kaip 21 procentinį punktą; ne mažiau kaip 3,3 procentinio punkto advanced/RFNBO",
+      "unit": "percentage points",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(1)(5)"
+    },
+    {
+      "description": "renewable-fuel (DAEI) share from 2030",
+      "value": "ne mažiau kaip 29 procentinius punktus; ne mažiau kaip 5,5 procentinio punkto advanced/RFNBO, of which ≥1 pp RFNBO and ≥1,2 pp vs maritime fuel",
+      "unit": "percentage points",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(1)(6)"
+    },
+    {
+      "description": "minimum biofuel content per litre of petrol placed on internal market",
+      "value": "ne mažiau kaip 6,6 procento (leistinas 0,5 procentinio punkto trūkumas) — at least 6.6% (permitted shortfall 0.5 pp)",
+      "unit": "% by energy value per litre",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(2)"
+    },
+    {
+      "description": "minimum biofuel content per litre of diesel placed on internal market",
+      "value": "ne mažiau kaip 6,2 procento (leistinas 0,5 procentinio punkto trūkumas) — at least 6.2% (permitted shortfall 0.5 pp)",
+      "unit": "% by energy value per litre",
+      "applies_to": "fuel suppliers",
+      "article": "Art 16(2)"
+    },
+    {
+      "description": "minimum biofuel content in petrol/diesel at fuel stations",
+      "value": "benzinas ≥6,6% (0,5 pp trūkumas); dyzelinas ≥6,2% (0,5 pp trūkumas)",
+      "unit": "% by energy value per litre",
+      "applies_to": "fuel stations (degalinės)",
+      "article": "Art 16(6)"
+    },
+    {
+      "description": "biogas/RFNBO share of gas supplier's transport gas from 2025",
+      "value": "ne mažiau kaip 4,2 procentinio punkto",
+      "unit": "percentage points",
+      "applies_to": "transport-sector natural-gas suppliers",
+      "article": "Art 16(3)(1)"
+    },
+    {
+      "description": "biogas/RFNBO share from 2026",
+      "value": "ne mažiau kaip 6,3 procentinio punkto",
+      "unit": "percentage points",
+      "applies_to": "transport-sector natural-gas suppliers",
+      "article": "Art 16(3)(2)"
+    },
+    {
+      "description": "biogas/RFNBO share from 2027",
+      "value": "ne mažiau kaip 8,4 procentinio punkto",
+      "unit": "percentage points",
+      "applies_to": "transport-sector natural-gas suppliers",
+      "article": "Art 16(3)(3)"
+    },
+    {
+      "description": "biogas/RFNBO share from 2028",
+      "value": "ne mažiau kaip 10,8 procentinio punkto",
+      "unit": "percentage points",
+      "applies_to": "transport-sector natural-gas suppliers",
+      "article": "Art 16(3)(4)"
+    },
+    {
+      "description": "biogas/RFNBO share from 2029",
+      "value": "ne mažiau kaip 13,6 procentinio punkto",
+      "unit": "percentage points",
+      "applies_to": "transport-sector natural-gas suppliers",
+      "article": "Art 16(3)(5)"
+    },
+    {
+      "description": "biogas/RFNBO share from 2030",
+      "value": "ne mažiau kaip 16,8 procentinio punkto",
+      "unit": "percentage points",
+      "applies_to": "transport-sector natural-gas suppliers",
+      "article": "Art 16(3)(6)"
+    },
+    {
+      "description": "energy-value multiplier for biofuels/advanced biofuels from listed feedstock",
+      "value": "2 kartus (2 times); 2,4 karto if supplied to aviation/maritime",
+      "unit": "multiplier",
+      "applies_to": "DAEI accounting",
+      "article": "Art 16(12)(1)"
+    },
+    {
+      "description": "energy-value multiplier for RFNBO",
+      "value": "2 kartus (2 times); 3 kartus if supplied to aviation/maritime",
+      "unit": "multiplier",
+      "applies_to": "DAEI accounting",
+      "article": "Art 16(12)(2)"
+    },
+    {
+      "description": "energy-value multiplier for renewable electricity to road / rail transport",
+      "value": "4 kartus road; 1,5 karto rail",
+      "unit": "multiplier",
+      "applies_to": "DAEI accounting",
+      "article": "Art 16(12)(3)"
+    },
+    {
+      "description": "minimum GHG emission reduction for RFNBO and recycled-carbon fuels to be counted",
+      "value": "ne mažiau kaip 70 procentų (at least 70 percent)",
+      "unit": "% GHG reduction",
+      "applies_to": "RFNBO / recycled-carbon fuels",
+      "article": "Art 16(14)"
+    },
+    {
+      "description": "maximum DAEI accounting units carried over to next year",
+      "value": "negali viršyti daugiau kaip 10 procentų (not more than 10 percent)",
+      "unit": "% of internal-market renewable fuel",
+      "applies_to": "DAEI system participants",
+      "article": "Art 17(1)(2)"
+    },
+    {
+      "description": "obligation-shortfall allowed to be compensated next year",
+      "value": "neviršija 5 procentų (not exceeding 5 percent)",
+      "unit": "% of obligation",
+      "applies_to": "fuel/gas suppliers",
+      "article": "Art 17(4)(3)"
+    },
+    {
+      "description": "max transfers of a single DAEI unit",
+      "value": "ne daugiau kaip 2 kartus (not more than 2 times)",
+      "unit": "count",
+      "applies_to": "DAEI units",
+      "article": "Art 17(3)"
+    },
+    {
+      "description": "cap on food/feed-crop biofuel share above 2020 level",
+      "value": "nebūtų didesnė daugiau kaip vienu procentiniu punktu (not more than one percentage point above 2020 share)",
+      "unit": "percentage point",
+      "applies_to": "fuel/gas suppliers",
+      "article": "Art 20(1)"
+    },
+    {
+      "description": "cap on biofuel/biogas from used cooking oil and category 1&2 animal fats",
+      "value": "neviršys 1,7 procento ribos (will not exceed 1.7 percent)",
+      "unit": "% by energy value",
+      "applies_to": "fuel/gas suppliers",
+      "article": "Art 20(2)"
+    },
+    {
+      "description": "target M1 electric-vehicle share of annual purchase transactions by 2025-12-31",
+      "value": "ne mažiau kaip 10 procentų (M1); ne mažiau kaip 20 procentų (N1)",
+      "unit": "% of annual purchases",
+      "applies_to": "vehicle registrations (national target)",
+      "article": "Art 22(1)(1)"
+    },
+    {
+      "description": "target M1/N1 electric-vehicle share of annual purchases by 2030-12-31",
+      "value": "ne mažiau kaip 40 procentų (M1); 80 procentų (N1)",
+      "unit": "% of annual purchases",
+      "applies_to": "vehicle registrations (national target)",
+      "article": "Art 22(1)(2)"
+    },
+    {
+      "description": "EV purchase support available until EVs reach share of registered light vehicles",
+      "value": "ne mažiau kaip 10 procentų (at least 10 percent)",
+      "unit": "% of registered light vehicles",
+      "applies_to": "state support scheme",
+      "article": "Art 22(3)(1)"
+    },
+    {
+      "description": "total charging points to be installed by 2030-12-31",
+      "value": "60 000, of which 6 000 publicly accessible",
+      "unit": "charging points",
+      "applies_to": "national target",
+      "article": "Art 23(1)"
+    },
+    {
+      "description": "output threshold for high-power public charging points prioritised in cities / near TEN-T roads",
+      "value": "didesnės kaip 50 kW (greater than 50 kW)",
+      "unit": "kW output",
+      "applies_to": "public charging points",
+      "article": "Art 23(2)"
+    },
+    {
+      "description": "minimum charging point at new/reconstructed fuel stations",
+      "value": "bent viena ... ne mažesnė kaip 50 kW (at least one, at least 50 kW)",
+      "unit": "kW output",
+      "applies_to": "new/reconstructed fuel stations",
+      "article": "Art 23(18)"
+    },
+    {
+      "description": "maximum distance from TEN-T exit for public EV charging points",
+      "value": "ne didesniu kaip 3 km (not more than 3 km)",
+      "unit": "km",
+      "applies_to": "public charging points near TEN-T",
+      "article": "Art 23(5)"
+    },
+    {
+      "description": "minimum biogas/RFNBO gas share required for natural-gas vehicle purchase incentives",
+      "value": "ne mažesnė kaip 10 procentų (at least 10 percent)",
+      "unit": "% of gas consumed",
+      "applies_to": "natural-gas vehicle incentives",
+      "article": "Art 27(1)"
+    },
+    {
+      "description": "target combined biogas + RFNBO gas share of transport final energy by 2030",
+      "value": "ne mažiau kaip 5,2 procento (at least 5.2 percent)",
+      "unit": "% of transport final energy",
+      "applies_to": "national target",
+      "article": "Art 27(2)"
+    },
+    {
+      "description": "maximum distance between compressed natural gas filling points; minimum points",
+      "value": "ne didesnis kaip 100 km; ne mažiau kaip 15 vnt. iki 2025-12-31; ne mažiau kaip 30 vnt. iki 2030-12-31",
+      "unit": "km / count",
+      "applies_to": "CNG infrastructure",
+      "article": "Art 27(3)(1)"
+    },
+    {
+      "description": "maximum distance from TEN-T exit for hydrogen filling points in urban nodes",
+      "value": "ne didesniu kaip 10 km (not more than 10 km)",
+      "unit": "km",
+      "applies_to": "hydrogen filling points",
+      "article": "Art 27(3)(3)"
+    },
+    {
+      "description": "population threshold making low-emission zones mandatory",
+      "value": "daugiau negu 80 tūkstančių gyventojų (more than 80 thousand residents)",
+      "unit": "residents",
+      "applies_to": "municipalities/cities",
+      "article": "Art 12(2)"
+    },
+    {
+      "description": "zero-emission threshold for heavy vehicle to be 'fully clean'",
+      "value": "mažiau kaip 1 g/km arba mažiau kaip 1 g/kWh (less than 1 g/km or less than 1 g/kWh CO2)",
+      "unit": "g CO2/km or g CO2/kWh",
+      "applies_to": "M3/N2/N3 heavy vehicles",
+      "article": "Art 2(23)"
+    },
+    {
+      "description": "CO2 threshold for clean M1/M2/N1 vehicle",
+      "value": "lygus 0 g/km (equal to 0 g/km CO2)",
+      "unit": "g CO2/km",
+      "applies_to": "M1/M2/N1 vehicles",
+      "article": "Art 2(16)"
+    }
+  ],
+  "penalties": [
+    {
+      "description": "failure to meet Art 16(1)/(3) renewable-fuel obligations",
+      "amount": "bauda = neįvykdyta įpareigojimo dalis (megadžauliais) × keturi euro centai (unfulfilled part in MJ × EUR 0.04)",
+      "trigger": "renewable-fuel share below the mandated level",
+      "article": "Art 32(1)(1)"
+    },
+    {
+      "description": "failure to meet advanced-biofuel/RFNBO sub-obligation of Art 16(1)",
+      "amount": "bauda = neįvykdyta dalis (megadžauliais) × šeši euro centai (unfulfilled part in MJ × EUR 0.06)",
+      "trigger": "advanced-biofuel/RFNBO share below mandated level",
+      "article": "Art 32(1)(1)"
+    },
+    {
+      "description": "breaches found during Art 19(1) inspections",
+      "amount": "fiksuota 10 000 EUR + neįvykdyta dalis (megadžauliais) × dvidešimt euro centų (EUR 10,000 fixed + MJ shortfall × EUR 0.20)",
+      "trigger": "requirement breach detected in inspection",
+      "article": "Art 32(1)(2)"
+    },
+    {
+      "description": "non-compliance with lawful Council (VERT) orders",
+      "amount": "įspėjimas arba bauda iki 5 000 EUR (warning or fine up to EUR 5,000)",
+      "trigger": "failure to comply with or timely comply with Council orders",
+      "article": "Art 32(1)(3)"
+    },
+    {
+      "description": "failure of DAEI registration (Art 16(4)) and fuel declaration (Art 18(4)) duties",
+      "amount": "įspėjimas arba bauda iki 10 000 EUR (warning or fine up to EUR 10,000); on repeat within 12 months, suspension of retail/wholesale petroleum-product permit",
+      "trigger": "failure to register / declare; repeat offence",
+      "article": "Art 32(1)(4)"
+    },
+    {
+      "description": "failure to submit audit report (Art 18(2)(4))",
+      "amount": "įspėjimas arba bauda iki 10 000 EUR (warning or fine up to EUR 10,000)",
+      "trigger": "audit report not submitted by deadline or late",
+      "article": "Art 32(1)(5)"
+    },
+    {
+      "description": "breach of Art 16(6) fuel-station biofuel content requirement",
+      "amount": "fiksuota 10 000 EUR + neįvykdyta dalis (megadžauliais) × dvidešimt euro centų (EUR 10,000 fixed + MJ shortfall × EUR 0.20)",
+      "trigger": "fuel station selling fuel below mandated biofuel share",
+      "article": "Art 32(2)(1)"
+    },
+    {
+      "description": "non-compliance with lawful Consumer Rights Protection Service orders",
+      "amount": "įspėjimas arba bauda iki 5 000 EUR (warning or fine up to EUR 5,000)",
+      "trigger": "failure to comply with Service orders",
+      "article": "Art 32(2)(2)"
+    },
+    {
+      "description": "breach of Art 31(2) comparative alternative-fuel price publication duty",
+      "amount": "įspėjimas arba bauda iki 5 000 EUR (warning or fine up to EUR 5,000)",
+      "trigger": "failure to publish/update price-comparison information",
+      "article": "Art 32(2)(3)"
+    },
+    {
+      "description": "aircraft operators breaching Regulation (EU) 2023/2405 Art 5 duties",
+      "amount": "bauda nuo dviejų iki keturių kartų didesnė už (vidutinė metinė aviacinių degalų kaina už toną × bendras metinis neįpiltų degalų kiekis tonomis); or average price × 1/20 to 1/10 of total annual fuel tonnage",
+      "trigger": "non-compliance with fuel-uplift obligations under ReFuelEU Aviation",
+      "article": "Art 331(1)"
+    },
+    {
+      "description": "airport managing body failing Regulation (EU) 2023/2405 Art 6(1) measures",
+      "amount": "bauda nuo dviejų iki keturių kartų didesnė už (SAF-conventional aviation fuel price difference per tonne × unavailable fuel tonnage)",
+      "trigger": "failure to enable sufficient SAF-blended fuel availability",
+      "article": "Art 331(2)"
+    },
+    {
+      "description": "aviation fuel suppliers breaching Regulation (EU) 2023/2405 Art 4 minimum SAF share",
+      "amount": "bauda nuo dviejų iki keturių kartų didesnė už (average annual conventional-SAF price difference per tonne × non-compliant fuel tonnage); or average SAF price × 1/20 to 1/10 of total annual fuel tonnage",
+      "trigger": "SAF share below minimum required share",
+      "article": "Art 331(3)(1)"
+    },
+    {
+      "description": "aviation fuel suppliers providing misleading/inaccurate SAF information",
+      "amount": "bauda nuo dviejų iki šešių kartų didesnė už (average annual conventional-SAF price difference per tonne × affected fuel tonnage)",
+      "trigger": "misleading/inaccurate information on SAF characteristics/origin",
+      "article": "Art 331(3)(2)"
+    }
+  ],
+  "sectors": {
+    "manufacturing": {
+      "effect_on_energy_decisions": {
+        "claim": "Predominantly INDIRECT: the law's core duties (renewable-fuel blending, DAEI accounting) fall on fuel suppliers (degalų tiekėjas) and transport-sector natural-gas suppliers under Art 16, so manufacturers are reached only as fuel buyers, not as duty-bearers. One DIRECT duty exists: under Art 31(5)(4) the managers of medium and large enterprises (vidutinės ir didelės įmonės) are responsible for carrying out social campaigns to change habits and encourage the shift to zero-emission alternative-fuel vehicles.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 16",
+            "snippet": "įpareigojimai degalų tiekėjams"
+          },
+          {
+            "article": "Art 31(5)",
+            "snippet": "socialinės kampanijos vidutinėse ir didelėse įmonėse"
+          }
+        ]
+      },
+      "applies_to_whom": {
+        "claim": "Manufacturing enterprises are not named as duty-bearers in the fuel-supply chapters. The only provision naming enterprises generally is Art 31(5)(4), which names managers of medium and large enterprises (vidutinės ir didelės įmonės) as responsible for social campaigns. Public-procurement clean-vehicle duties (Art 15) apply to contracting authorities and contracting entities as defined in the Public Procurement Law, not to manufacturers as such.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 31(5)",
+            "snippet": "vidutinių ir didelių įmonių vadovai"
+          },
+          {
+            "article": "Art 15(1)",
+            "snippet": "perkančiosios organizacijos"
+          }
+        ]
+      },
+      "mandatory_requirements": {
+        "claim": "Under Art 31(5)(4), managers of medium and large enterprises must implement social campaigns aimed at forming societal behaviour, changing habits and encouraging transition to zero-emission alternative-fuel vehicles; Art 31(6) requires such education/publicity to include information on the harm of fossil oil fuel use to human health and the environment. No blending, reporting, or vehicle-quota duty is placed on manufacturers themselves.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 31(5)",
+            "snippet": "socialinės kampanijos vidutinėse ir didelėse įmonėse"
+          },
+          {
+            "article": "Art 31(6)",
+            "snippet": "iškastinio naftos kuro naudojimo daromą žalą"
+          }
+        ]
+      },
+      "exceptions": {
+        "claim": "No exemptions are addressed for manufacturing, since no substantive obligation (beyond the general social-campaign duty of Art 31(5)(4)) is placed on this sector.",
+        "status": "not_addressed",
+        "sources": []
+      },
+      "deadline_timeline": {
+        "claim": "The social-campaign / public-education provisions of Art 31 entered into force 2022-01-01 (Art 35(2)). No manufacturing-specific dated obligation is set.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 35(2)",
+            "snippet": "30, 31 ir 32 straipsniai įsigalioja 2022 m. sausio 1 d."
+          }
+        ]
+      },
+      "taxes_and_costs": {
+        "claim": "No taxes, fees or levies are imposed on manufacturing enterprises by this law.",
+        "status": "not_addressed",
+        "sources": []
+      },
+      "non_compliance_cost": {
+        "claim": "No penalties are directed at manufacturing enterprises; the sanctions in Art 32 apply to fuel suppliers, transport-sector natural-gas suppliers and retail fuel sellers.",
+        "status": "not_addressed",
+        "sources": [
+          {
+            "article": "Art 32",
+            "snippet": "degalų tiekėjams ir (ar) transporto sektoriaus gamtinių dujų tiekėjams"
+          }
+        ]
+      },
+      "state_support": {
+        "claim": "The Sustainable Mobility Fund (Darnaus judumo fondas), established under Art 30 to run at least until 2030, finances acquisition, use, installation, modernisation and expansion of alternative-fuel and alternative-fuel-vehicle infrastructure and conversion of internal-combustion vehicles to alternative-fuel vehicles (Art 30(1), Art 30(4)); its funding sources include the motor-vehicle registration tax, EU support funds, voluntary foreign-state funds and state-budget appropriations (Art 30(2)). Art 22(3) provides for financial support measures when purchasing electric vehicles and installing/upgrading charging points (available under Government-set procedures). These schemes are not restricted from reaching manufacturing enterprises as vehicle buyers/infrastructure installers.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 30",
+            "snippet": "Darnaus judumo fondas"
+          },
+          {
+            "article": "Art 22(3)",
+            "snippet": "finansinės paramos priemonės įsigyjant elektromobilius"
+          }
+        ]
+      },
+      "capex_opex": {
+        "claim": "No capital or operational expenditure is explicitly required of manufacturing enterprises by this law.",
+        "status": "not_addressed",
+        "sources": []
+      },
+      "other_material_discovery": {
+        "claim": "The public-procurement clean-vehicle quotas (Art 15) and building charging-infrastructure requirements (Art 23(8)) apply to contracting authorities/entities and building owners; a manufacturing enterprise would be caught only if it acts as a contracting entity or constructs/renovates a building, in which case Art 23(8) charging-infrastructure requirements set by the Environment Minister would apply.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 23(8)",
+            "snippet": "naujai statomų pastatų ... reikalavimai"
+          }
+        ]
+      }
+    },
+    "retail_wholesale": {
+      "effect_on_energy_decisions": {
+        "claim": "DIRECT. The law places duties directly on fuel wholesalers/retailers and petrol stations. A 'degalų tiekėjas' (fuel supplier) is defined (Art 2(8)) as an entity holding a permit to trade wholesale and/or retail in unpackaged petroleum products supplying petrol/diesel subject to excise; such entities bear the renewable-fuel share and blending obligations (Art 16(1)-(2)). Petrol stations (degalinės) must sell blended fuel (Art 16(6)), and entities carrying out retail fuel trade must publish comparative alternative-fuel prices (Art 31(2)) and biofuel feedstock information (Art 31(7)) and report to the EU fuel database (Art 201).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 2(8)",
+            "snippet": "Degalų tiekėjas – subjektas, kuris turi leidimą verstis didmenine ir (ar) mažmenine prekyba"
+          },
+          {
+            "article": "Art 16(6)",
+            "snippet": "degalinėse turi būti prekiaujama benzinu"
+          },
+          {
+            "article": "Art 31(2)",
+            "snippet": "degalinių operatoriai ... skelbti ... kainų palyginamąją informaciją"
+          }
+        ]
+      },
+      "applies_to_whom": {
+        "claim": "Fuel suppliers (degalų tiekėjas) – entities with a wholesale and/or retail permit for unpackaged petroleum products supplying petrol/diesel subject to excise (Art 2(8)); transport-sector natural-gas suppliers (Art 2(20)); petrol stations / fuel-station operators (degalinės, degalinių operatoriai) (Art 16(6), Art 31(2)); subjects carrying out retail fuel trade (mažmeninės prekybos degalais veikla) (Art 31(7), Art 32(2), Art 201(1)); operators of new or reconstructed fuel stations (Art 23(18)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 2(8)",
+            "snippet": "didmenine ir (ar) mažmenine prekyba nefasuotais naftos produktais"
+          },
+          {
+            "article": "Art 32(2)",
+            "snippet": "subjektams, vykdantiems mažmeninės prekybos degalais veiklą"
+          }
+        ]
+      },
+      "mandatory_requirements": {
+        "claim": "Renewable fuel (DAEI) must make up a rising share of each fuel supplier's total transport-sector fuel energy value (Art 16(1)): from 2025 at least 8.6 percentage points (of which at least 1 pp advanced biofuels and/or RFNBO — renewable fuels of non-biological origin, e.g. hydrogen from renewable electricity); from 2026 at least 10 pp (at least 1.2 pp advanced/RFNBO); from 2027 at least 13 pp (at least 1.6 pp); from 2028 at least 16 pp (at least 2.2 pp); from 2029 at least 21 pp (at least 3.3 pp); from 2030 at least 29 pp (at least 5.5 pp advanced/RFNBO, of which at least 1 pp RFNBO and at least 1.2 pp relative to maritime fuel). Under Art 16(2) each litre of petrol placed on the internal market must contain at least 6.6% biofuel (permitted shortfall 0.5 percentage points) and each litre of diesel at least 6.2% biofuel (permitted shortfall 0.5 pp), by combined energy value. Art 16(6) requires the same 6.6%/6.2% (0.5 pp tolerance) at all fuel stations in Lithuania. Transport-sector gas suppliers: biogas/RFNBO shares of Art 16(3) — 2025 ≥4.2 pp; 2026 ≥6.3 pp; 2027 ≥8.4 pp; 2028 ≥10.8 pp; 2029 ≥13.6 pp; 2030 ≥16.8 pp. Fuel and gas suppliers must register in the DAEI accounting-units system and meet obligations using DAEI units (Art 16(4)); submit by 31 May a certified-auditor/audit-firm report on prior-year internal-market volumes (Art 18(2)(4)). Retail fuel sellers must publish and update at least annually non-misleading comparative alternative-fuel price information (Art 31(2)) and publish biofuel feedstock name and country of origin (Art 31(7)), and report renewable-fuel transaction data to the EU fuel database (Art 201). New or reconstructed fuel stations must install at least one public high-power charging point of at least 50 kW output (Art 23(18)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 16(1)",
+            "snippet": "nuo 2025 metų – ne mažiau kaip 8,6 procentinio punkto"
+          },
+          {
+            "article": "Art 16(2)",
+            "snippet": "ne mažiau kaip 6,6 procento biodegalų"
+          },
+          {
+            "article": "Art 16(3)",
+            "snippet": "biodujos ... 4,2 procentinio punkto"
+          },
+          {
+            "article": "Art 18(2)",
+            "snippet": "iki einamųjų metų gegužės 31 dienos pateikti ... audito ataskaitą"
+          },
+          {
+            "article": "Art 31(2)",
+            "snippet": "ne rečiau kaip kartą per metus atnaujinti"
+          },
+          {
+            "article": "Art 23(18)",
+            "snippet": "bent viena viešai prieinama didelės galios įkrovimo prieiga, ne mažesnė kaip 50 kW"
+          }
+        ]
+      },
+      "exceptions": {
+        "claim": "Obligations in Art 16(1) and (3) do not apply to fuel suppliers supplying exclusively the aviation sector (Art 16(8)); the Art 16(2) requirement does not apply to petrol/diesel reserves held/released by the Art 131 (Energy Law) reserve entity under the Law on Oil Product and Oil State Reserves (Art 16(8)), nor to diesel sold for the Lithuanian armed forces and NATO/partner forces (Art 16(9)). 98-octane petrol need not contain biofuel, but 98-octane petrol placed on the market is counted toward the Art 16(1) obligation (Art 16(10)). Under Art 16(2) and (6), the Energy Ministry may temporarily suspend the requirements on force-majeure biofuel-supply disruptions, and they may be disapplied when the Government declares an emergency situation. Retail seller price-comparison and feedstock rules carry no de minimis. Food/feed-crop biofuel is capped (Art 20(1)) and used-cooking-oil / category 1 and 2 animal-fat biofuel is capped at 1.7% (Art 20(2)), with excess not counted.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 16(8)",
+            "snippet": "netaikomi degalų tiekėjams, kurie degalus tiekia išskirtinai tik aviacijos sektoriui"
+          },
+          {
+            "article": "Art 16(9)",
+            "snippet": "netaikomas parduodant dyzeliną Lietuvos kariuomenės"
+          },
+          {
+            "article": "Art 16(10)",
+            "snippet": "98 markės benzino sudėtyje neprivalo būti biodegalų"
+          }
+        ]
+      },
+      "deadline_timeline": {
+        "claim": "Art 16(1) petrol/diesel and Art 16(3) gas shares apply on rising annual steps from 2025 through 2030 (dates verbatim in the share tables). Fuel suppliers had to register in the DAEI system by 2021-12-31 and transport-sector gas suppliers by 2024-12-31 (Art 35(3)). New/reconstructed fuel stations must have a ≥50 kW public charging point from 2023-01-01 (Art 23(18)); new/reconstructed bus and rail stations, airports and seaports must have at least one public charging point from 2023-01-01 (Art 23(19)). Annual audit reports due by 31 May (Art 18(2)(4)); DAEI-unit transfers by 31 March of the following year (Art 17(2)(2)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 35(3)",
+            "snippet": "užsiregistruoti ... iki 2021 m. gruodžio 31 d. ... iki 2024 m. gruodžio 31 d."
+          },
+          {
+            "article": "Art 23(18)",
+            "snippet": "Nuo 2023 m. sausio 1 d. visose statomose arba rekonstruojamose degalinėse"
+          }
+        ]
+      },
+      "taxes_and_costs": {
+        "claim": "DAEI accounting-units system participants must pay fees (įmokos) set by the system operator in agreement with the Council (VERT); the fees fund system creation and administration, taking account of investments, reasonable return, and administration costs based on participants' fuel volumes (Art 18(2)(2), Art 18(9), Art 18(10)). System-creation costs are recovered from participant fees over 5 years from start of operation (Art 35(11)). No fixed amount is stated in the law.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 18(10)",
+            "snippet": "finansuojamas ... dalyvių įmokomis"
+          },
+          {
+            "article": "Art 35(11)",
+            "snippet": "per 5 kalendorinius metus ... padengiamos ... įmokomis"
+          }
+        ]
+      },
+      "non_compliance_cost": {
+        "claim": "Council (VERT) sanctions (Art 32(1)): (1) for failing Art 16(1)/(3) obligations, a fine equal to the unfulfilled part expressed in energy value (megajoules) multiplied by four euro cents (EUR 0.04); for failing the advanced-biofuel and/or RFNBO sub-obligation of Art 16(1), the unfulfilled MJ part multiplied by six euro cents (EUR 0.06); if the overall obligation is met but the advanced/RFNBO part is not, the fine applies only to the unachieved energy value; (2) for breaches found during Art 19(1) inspections, a fine equal to a fixed EUR 10,000 plus a variable amount equal to the unfulfilled requirement in MJ multiplied by twenty euro cents (EUR 0.20); (3) for non-compliance with lawful Council orders, a warning or fine up to EUR 5,000; (4) for failing the Art 16(4) registration duty and Art 18(4) declaration duty, a warning or fine up to EUR 10,000, and on repeat within 12 months the Council may suspend the retail and/or wholesale unpackaged-petroleum-product permit; (5) for failing the Art 18(2)(4) audit-report duty, a warning or fine up to EUR 10,000. Consumer Rights Protection Service sanctions (Art 32(2)): (1) for breaching Art 16(6) at fuel stations, fixed EUR 10,000 plus MJ shortfall × twenty euro cents (EUR 0.20); (2) for non-compliance with lawful Service orders, warning or fine up to EUR 5,000; (3) for breaching Art 31(2) price-comparison duty, warning or fine up to EUR 5,000. Imposition of sanctions does not release from the Art 16(1)/(3) obligations (Art 33(8)). Fines are paid to the state budget within 30 calendar days (Art 33(9)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 32(1)",
+            "snippet": "padauginus ją iš keturių euro centų ... iš šešių euro centų"
+          },
+          {
+            "article": "Art 32(2)",
+            "snippet": "fiksuotą dešimties tūkstančių eurų baudos dydį ir kintamą ... iš dvidešimties euro centų"
+          }
+        ]
+      },
+      "state_support": {
+        "claim": "The Sustainable Mobility Fund (Art 30) finances alternative-fuel and alternative-fuel-vehicle infrastructure acquisition, installation, modernisation and expansion (Art 30(1),(4)); funds obtained from sanctions under Art 32 are allocated to promoting renewable-energy use in the transport sector (Art 32(14)). Art 22(3) provides financial support for installing/upgrading charging points until the Regulation (EU) 2023/1804 national charging-development targets are reached.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 30",
+            "snippet": "Darnaus judumo fondas"
+          },
+          {
+            "article": "Art 32(14)",
+            "snippet": "skiriamos atsinaujinančių energijos išteklių transporto sektoriuje naudojimui skatinti"
+          }
+        ]
+      },
+      "capex_opex": {
+        "claim": "New or reconstructed fuel stations must install at least one public high-power charging point of at least 50 kW output from 2023-01-01 (Art 23(18)). New or reconstructed bus and rail stations, airports and seaports must install at least one public charging point from 2023-01-01 (Art 23(19)). Public charging points must comply with Regulation (EU) 2023/1804 Annex II technical specifications and be fitted with smart electricity metering (Art 23(20)-(21)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 23(18)",
+            "snippet": "įrengta bent viena viešai prieinama didelės galios įkrovimo prieiga"
+          },
+          {
+            "article": "Art 23(19)",
+            "snippet": "autobusų ir geležinkelio stotyse, oro uostuose ir jūrų uostuose"
+          }
+        ]
+      },
+      "other_material_discovery": {
+        "claim": "Gaseous-fuel filling-point operators (compressed natural gas, liquefied methane, hydrogen) must report installed and planned infrastructure to the Transport Ministry by 1 February each year (Art 27(5)); hydrogen filling-point operators must ensure ad hoc refuelling and price transparency per Regulation (EU) 2023/1804 Art 7 (Art 27(6)). Retail biofuel blends exceeding the minimum energy value may be sold if compliant with national/European standards (Art 16(7)); the internal market may sell only fuel/biofuel blends meeting mandatory quality indicators (Art 20(5)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 27(5)",
+            "snippet": "iki kiekvienų kalendorinių metų vasario 1 dienos ... teikia informaciją"
+          },
+          {
+            "article": "Art 16(7)",
+            "snippet": "gali būti prekiaujama degalų ir biodegalų mišiniais"
+          }
+        ]
+      }
+    },
+    "agriculture": {
+      "effect_on_energy_decisions": {
+        "claim": "INDIRECT. The law imposes no direct operating duty on farms, but it channels state support and defines feedstock rules affecting agricultural biomass/biogas producers. The Ministry of Agriculture oversees support for agricultural-biomass use in biofuel production and approves rules for support for biogas produced from livestock manure and other biodegradable waste (Art 8). Financial measures for alternative-fuel heavy N3-category vehicles and agricultural vehicles must take account of their emission-reduction potential (Art 28(3)). Agricultural and forestry vehicles are exempt from the public-procurement clean-vehicle requirements (Art 15(7)(1)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 8",
+            "snippet": "Žemės ūkio ministerija ... biodujų gamybai iš ūkinių gyvūnų mėšlo"
+          },
+          {
+            "article": "Art 28(3)",
+            "snippet": "žemės ūkyje naudojamoms transporto priemonėms"
+          }
+        ]
+      },
+      "applies_to_whom": {
+        "claim": "The Ministry of Agriculture (Žemės ūkio ministerija) is named as a state body (Art 8). Agriculture appears as a feedstock source: biofuels/biogas from agricultural biomass, livestock manure, other biodegradable waste (Art 8(2)), used cooking oil and category 1 and 2 animal fats as defined in Regulation (EC) No 1069/2009 on animal by-products (Art 20(2)). Farms/agricultural cooperatives are not named as direct duty-bearers.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 8(2)",
+            "snippet": "biodujų gamybai iš ūkinių gyvūnų mėšlo ir kitų biologiškai skaidžių atliekų"
+          },
+          {
+            "article": "Art 20(2)",
+            "snippet": "naudoto kepimo aliejaus ir 1 ir 2 kategorijų gyvūninių riebalų"
+          }
+        ]
+      },
+      "mandatory_requirements": {
+        "claim": "No direct operating obligation is placed on agricultural producers. Requirements bearing on agricultural feedstock reach farms only indirectly through fuel-supplier obligations: biofuels used for financial support or blending must meet the sustainability and greenhouse-gas-reduction criteria of Article 38 of the Renewable Energy Law (Art 20(4)); and from 2023-12-31 fuels made from high indirect-land-use-change (ILUC) risk oil crops listed in Delegated Regulation (EU) 2019/807 are not treated as biofuels (Art 20(8)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 20(4)",
+            "snippet": "biodegalai turi atitikti ... tvarumo ir ... kriterijus"
+          },
+          {
+            "article": "Art 20(8)",
+            "snippet": "nuo 2023 m. gruodžio 31 d. nelaikomi biodegalais"
+          }
+        ]
+      },
+      "exceptions": {
+        "claim": "Public-procurement clean-vehicle requirements (Art 15) do not apply to agricultural and forestry vehicles as defined in Regulation (EU) No 167/2013 on the approval and market surveillance of agricultural and forestry vehicles (Art 15(7)(1)), nor to self-propelled machinery designed for specific work and unsuited to carrying passengers or goods (Art 15(7)(3)).",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 15(7)",
+            "snippet": "žemės ir miškų ūkio transporto priemonėms"
+          }
+        ]
+      },
+      "deadline_timeline": {
+        "claim": "From 2023-12-31, fuels from high-ILUC-risk oil crops meeting the criteria of Regulation (EU) 2019/807 are no longer counted as biofuels (Art 20(8)). No other agriculture-specific dated deadline is set.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 20(8)",
+            "snippet": "nuo 2023 m. gruodžio 31 d."
+          }
+        ]
+      },
+      "taxes_and_costs": {
+        "claim": "No taxes, fees or levies are imposed on agricultural enterprises by this law.",
+        "status": "not_addressed",
+        "sources": []
+      },
+      "non_compliance_cost": {
+        "claim": "No penalties are directed at agricultural enterprises; sanctions under Art 32 apply to fuel suppliers, transport-sector natural-gas suppliers and retail fuel sellers.",
+        "status": "not_addressed",
+        "sources": []
+      },
+      "state_support": {
+        "claim": "The Ministry of Agriculture ensures oversight of support measures for the use of agricultural biomass for biofuel production (Art 8(1)) and approves the rules for support for the production of biogas from livestock manure and other biodegradable waste, and for its cleaning and compression (Art 8(2)). Under Art 28(3), when applying financial measures to alternative-fuel heavy (N3-category) vehicles and to vehicles used in agriculture, their potential for reducing transport-sector emissions must be taken into account. The Sustainable Mobility Fund (Art 30) may finance alternative-fuel infrastructure and vehicle measures generally.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 8(1)",
+            "snippet": "žemės ūkio biomasės panaudojimo biodegalų gamybai skirtų paramos priemonių"
+          },
+          {
+            "article": "Art 8(2)",
+            "snippet": "biodujų gamybai iš ūkinių gyvūnų mėšlo ... teikiamos paramos taisykles"
+          },
+          {
+            "article": "Art 28(3)",
+            "snippet": "žemės ūkyje naudojamoms transporto priemonėms ... potencialą"
+          }
+        ]
+      },
+      "capex_opex": {
+        "claim": "No capital or operational expenditure is explicitly required of agricultural enterprises by this law.",
+        "status": "not_addressed",
+        "sources": []
+      },
+      "other_material_discovery": {
+        "claim": "The feedstock-assessment framework (Art 21) — a methodology and feedstock list approved jointly by the Energy, Environment and Agriculture Ministers under Directive (EU) 2018/2001 Annex IX — determines which agricultural/waste feedstocks qualify as advanced-biofuel feedstock or receive a double energy-value multiplier (Art 21(1)-(4)), directly affecting the market value of agricultural residues and by-products; an amended feedstock list takes effect no earlier than 90 calendar days after approval (Art 21(12)). The definition of biofuel (Art 2(2)) excludes biofuels certified as made from feedstock posing high indirect-land-use-change risk whose cultivation significantly expands into high-carbon-stock land.",
+        "status": "supported",
+        "sources": [
+          {
+            "article": "Art 21",
+            "snippet": "žaliavų sąrašas ... Direktyvos (ES) 2018/2001 IX priedu"
+          },
+          {
+            "article": "Art 2(2)",
+            "snippet": "netiesioginio žemės naudojimo keitimo rizika"
+          }
+        ]
+      }
+    }
+  }
+}

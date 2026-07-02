@@ -31,6 +31,13 @@ def configure_logging(level: int = logging.INFO) -> None:
     if root.handlers:
         return
 
+    # Ensure UTF-8 output so non-ASCII content (e.g. Lithuanian characters)
+    # does not crash on Windows consoles defaulting to cp1252.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(
         _SafeFormatter(

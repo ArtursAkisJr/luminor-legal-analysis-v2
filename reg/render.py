@@ -122,8 +122,12 @@ def _add_cell_row(ws, row_num: int, cell: Cell) -> None:
     for i, sector in enumerate(sector_blocks):
         start_col = 5 + i * len(FIELD_NAMES)
         for j, field_name in enumerate(FIELD_NAMES):
-            field = sector.fields.get(field_name)
-            value = _field_value_to_string(field) if field else ""
+            # key_articles is a dedicated SectorBlock attribute, not a fields entry.
+            if field_name == "key_articles":
+                value = "; ".join(sector.key_articles)
+            else:
+                field = sector.fields.get(field_name)
+                value = _field_value_to_string(field) if field else ""
             c = ws.cell(row=row_num, column=start_col + j, value=value)
             c.border = thin_border
             c.alignment = wrap_alignment
@@ -206,6 +210,8 @@ def _build_lawyer_view(cell: Cell) -> dict:
             "analyze_model": cell.provenance.analyze_model,
             "generated_at": cell.provenance.generated_at.isoformat(),
         },
+        "thresholds": [t.model_dump() for t in cell.thresholds],
+        "penalties": [p.model_dump() for p in cell.penalties],
         "sectors": {},
     }
 

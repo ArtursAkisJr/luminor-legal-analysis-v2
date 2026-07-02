@@ -94,6 +94,31 @@ class SectorBlock(BaseModel):
     key_articles: list[str] = PydanticField(default_factory=list)
 
 
+class Threshold(BaseModel):
+    """A single quantitative limit, rate, ratio, share, or capacity in the law.
+
+    Facts only — the verbatim number plus what it governs. No business interpretation.
+    """
+
+    description: str
+    value: str
+    unit: str = ""
+    applies_to: str = ""
+    article: str = ""
+
+
+class Penalty(BaseModel):
+    """A single fine, sanction, or penalty formula in the law.
+
+    `amount` is copied verbatim, including any formula (e.g. "EUR 10,000 + MJ x 0.20").
+    """
+
+    description: str
+    amount: str
+    trigger: str = ""
+    article: str = ""
+
+
 class Regulation(BaseModel):
     id: str
     title: str
@@ -126,6 +151,8 @@ class Cell(BaseModel):
     cell_id: str
     regulation: Regulation
     sectors: Sectors
+    thresholds: list[Threshold] = PydanticField(default_factory=list)
+    penalties: list[Penalty] = PydanticField(default_factory=list)
     cross_references: list[CrossReference] = PydanticField(default_factory=list)
     provenance: Provenance
 

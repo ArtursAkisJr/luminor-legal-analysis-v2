@@ -16,11 +16,13 @@ from reg.schema import (
     CrossReference,
     Field,
     Manifest,
+    Penalty,
     Provenance,
     Regulation,
     SectorBlock,
     Sectors,
     Source,
+    Threshold,
 )
 
 
@@ -81,6 +83,41 @@ def _parse_response_to_cell(raw_json: dict, doc: Manifest) -> Cell:
             fields[field_name] = _parse_field(field_data)
         return SectorBlock(fields=fields, key_articles=key_articles)
 
+    def _parse_thresholds(items) -> list[Threshold]:
+        if not isinstance(items, list):
+            return []
+        out = []
+        for t in items:
+            if not isinstance(t, dict):
+                continue
+            out.append(
+                Threshold(
+                    description=t.get("description", ""),
+                    value=str(t.get("value", "")),
+                    unit=t.get("unit", ""),
+                    applies_to=t.get("applies_to", ""),
+                    article=t.get("article", ""),
+                )
+            )
+        return out
+
+    def _parse_penalties(items) -> list[Penalty]:
+        if not isinstance(items, list):
+            return []
+        out = []
+        for p in items:
+            if not isinstance(p, dict):
+                continue
+            out.append(
+                Penalty(
+                    description=p.get("description", ""),
+                    amount=str(p.get("amount", "")),
+                    trigger=p.get("trigger", ""),
+                    article=p.get("article", ""),
+                )
+            )
+        return out
+
     sectors_data = raw_json["sectors"]
 
     return Cell(
@@ -99,6 +136,8 @@ def _parse_response_to_cell(raw_json: dict, doc: Manifest) -> Cell:
             retail_wholesale=_parse_sector(sectors_data.get("retail_wholesale", {})),
             agriculture=_parse_sector(sectors_data.get("agriculture", {})),
         ),
+        thresholds=_parse_thresholds(raw_json.get("thresholds", [])),
+        penalties=_parse_penalties(raw_json.get("penalties", [])),
         cross_references=[
             CrossReference(instrument=cr["instrument"], note=cr["note"])
             for cr in raw_json.get("cross_references", [])
@@ -129,10 +168,31 @@ def analyze_document(markdown_path: str, doc: Manifest) -> Cell:
     # Load the analysis prompt
     prompt_template = _load_prompt()
 
-    # Build the user message
+    # Static system prompt: the base instruction + the full analyze.md template.
+    # This is byte-identical across every document, so we mark it cacheable —
+    # once the corpus is large (or an LLM verify pass reuses the prefix within
+    # the cache TTL) the instruction tokens stop being re-billed on every run.
+    # The volatile per-document content stays in the user turn, after the
+    # cache breakpoint, so it never invalidates the cached prefix.
+    system_blocks = [
+        {
+            "type": "text",
+            "text": (
+                "You are a legal analysis expert. Respond ONLY with a valid JSON object. "
+                "No markdown code fences, no explanatory text before or after the JSON. "
+                "The JSON must match the schema specified below exactly. "
+                "Be factual and self-contained: reproduce every number, code, and category "
+                "verbatim and expand it in plain language. Never omit a required quantity or "
+                "definition to keep a field short. State facts only — no business-impact "
+                "interpretation.\n\n"
+                f"{prompt_template}"
+            ),
+            "cache_control": {"type": "ephemeral"},
+        }
+    ]
+
+    # Build the user message (volatile — the per-document content only).
     user_message = (
-        f"{prompt_template}\n\n"
-        f"---\n\n"
         f"## Document Metadata\n"
         f"- **Document ID**: {doc.doc_id}\n"
         f"- **Title**: {doc.title}\n"
@@ -142,51 +202,76 @@ def analyze_document(markdown_path: str, doc: Manifest) -> Cell:
         f"{md_text}"
     )
 
-    # Call Claude API with streaming (required for large max_tokens)
-    # Retry with exponential backoff for rate limits (large docs exceed 10K tokens/min)
+    # Call Claude API with streaming. The account's token rate limits are far
+    # larger than any single document, so no throttling is needed; the only
+    # failure mode worth retrying is a stream that ends incomplete
+    # (stop_reason != "end_turn"), which yields truncated, unrepairable JSON.
     client = anthropic.Anthropic(
         api_key=settings.anthropic_api_key,
         max_retries=0,  # We handle retries ourselves for better backoff
     )
     log = logging.getLogger(__name__)
 
-    collected_text = []
+    response_text = ""
     stop_reason = None
 
-    max_attempts = 8
+    max_attempts = 5
     for attempt in range(1, max_attempts + 1):
         try:
             collected_text = []
             with client.messages.stream(
                 model=settings.analyze_model,
-                max_tokens=32000,
+                # Room for a large factual JSON (thresholds/penalties can run to
+                # dozens of entries) plus adaptive thinking, which shares this
+                # budget. Streaming avoids the SDK's non-streaming timeout guard.
+                max_tokens=64000,
+                # Let the model decide when to reason — this is the stage where
+                # cross-article connections (a duty in one chapter, its penalty
+                # in another) must be caught. Effort high, not xhigh: the task is
+                # careful extraction, not open-ended agentic work.
+                thinking={"type": "adaptive"},
+                output_config={"effort": "high"},
                 messages=[
                     {
                         "role": "user",
                         "content": user_message,
                     }
                 ],
-                system=(
-                    "You are a legal analysis expert. Respond ONLY with a valid JSON object. "
-                    "No markdown code fences, no explanatory text before or after the JSON. "
-                    "The JSON must match the schema specified in the prompt exactly. "
-                    "Keep field values concise but complete — aim for 1-3 sentences per field."
-                ),
+                system=system_blocks,
             ) as stream:
                 for text in stream.text_stream:
                     collected_text.append(text)
                 final_message = stream.get_final_message()
                 stop_reason = final_message.stop_reason
-            break  # success
         except anthropic.RateLimitError:
             if attempt == max_attempts:
                 raise
             wait = min(30 * attempt, 120)  # 30s, 60s, 90s, 120s, ...
             log.warning("rate limited, waiting %ds before retry %d/%d", wait, attempt, max_attempts)
             time.sleep(wait)
+            continue
 
-    # Extract the JSON from the response
-    response_text = "".join(collected_text).strip()
+        response_text = "".join(collected_text).strip()
+        if stop_reason == "end_turn":
+            break  # clean completion
+
+        # Incomplete generation (truncated mid-stream). A fresh call usually
+        # completes cleanly, so retry rather than try to repair partial JSON.
+        if attempt < max_attempts:
+            log.warning(
+                "incomplete response (stop_reason=%s, %d chars); retrying %d/%d",
+                stop_reason,
+                len(response_text),
+                attempt,
+                max_attempts,
+            )
+            time.sleep(min(2**attempt, 15))
+            continue
+        log.warning(
+            "still incomplete after %d attempts (stop_reason=%s); attempting JSON repair",
+            max_attempts,
+            stop_reason,
+        )
 
     # Strip markdown code fences if present
     if response_text.startswith("```"):
@@ -238,6 +323,13 @@ def _repair_truncated_json(text: str) -> dict:
         return json.loads(text)
     except json.JSONDecodeError:
         pass
+
+    # Strip a trailing incomplete \uXXXX escape or lone backslash left by a
+    # mid-token cutoff; otherwise every brace-closing attempt below fails.
+    import re as _re
+
+    text = _re.sub(r'\\u[0-9a-fA-F]{0,3}$', "", text)
+    text = _re.sub(r"\\$", "", text)
 
     # Find the last successfully closed structure
     # Try progressively adding closing characters
